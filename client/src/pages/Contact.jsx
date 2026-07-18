@@ -108,6 +108,7 @@ export default function Contact() {
 
 function Info({ icon: Icon, label, value, href }) {
   const Comp = href ? 'a' : 'div'
+  const isPhone = Boolean(href?.startsWith('tel:'))
   return (
     <Comp
       href={href}
@@ -118,7 +119,13 @@ function Info({ icon: Icon, label, value, href }) {
       </span>
       <div>
         <p className="text-xs font-semibold uppercase tracking-wider text-steel-light">{label}</p>
-        <p className="mt-1 text-ink">{value}</p>
+        <p
+          className="mt-1 text-ink"
+          dir={isPhone ? 'ltr' : undefined}
+          style={isPhone ? { unicodeBidi: 'isolate' } : undefined}
+        >
+          {value}
+        </p>
       </div>
     </Comp>
   )
@@ -127,6 +134,7 @@ function Info({ icon: Icon, label, value, href }) {
 function Field({ label, name, type = 'text', as, required }) {
   const cls =
     'w-full rounded-lg border border-mist bg-snow px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-copper focus:ring-2 focus:ring-copper/20'
+  const isPhone = type === 'tel'
 
   return (
     <div>
@@ -136,7 +144,14 @@ function Field({ label, name, type = 'text', as, required }) {
       {as === 'textarea' ? (
         <textarea id={name} name={name} rows={5} className={cls} required={required} />
       ) : (
-        <input id={name} name={name} type={type} className={cls} required={required} />
+        <input
+          id={name}
+          name={name}
+          type={type}
+          className={cls}
+          required={required}
+          dir={isPhone ? 'ltr' : undefined}
+        />
       )}
     </div>
   )

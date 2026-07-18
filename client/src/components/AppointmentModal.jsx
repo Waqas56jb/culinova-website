@@ -122,7 +122,9 @@ export default function AppointmentModal({ open, onClose }) {
                 <div className="relative mt-10 space-y-3 text-sm text-white/70">
                   <p className="flex items-center gap-2">
                     <CalendarCheck size={16} className="text-copper-light" />
-                    {t.contact.phone}
+                    <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+                      {t.contact.phone}
+                    </span>
                   </p>
                   <p>{t.contact.email}</p>
                 </div>
@@ -240,6 +242,7 @@ function Field({ label, name, type = 'text', as, required, rows = 3, autoFocus }
           className={cls}
           required={required}
           autoFocus={autoFocus}
+          dir={type === 'tel' ? 'ltr' : undefined}
         />
       )}
     </div>

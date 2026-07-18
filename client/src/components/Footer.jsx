@@ -51,7 +51,9 @@ export default function Footer() {
               className="flex items-center gap-2 transition hover:text-ink"
             >
               <Phone size={16} className="shrink-0 text-copper" />
-              {c.phone}
+              <span dir="ltr" style={{ unicodeBidi: 'isolate' }}>
+                {c.phone}
+              </span>
             </a>
             <a
               href={`mailto:${c.email}`}
