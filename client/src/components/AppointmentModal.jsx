@@ -3,11 +3,14 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CalendarCheck, CheckCircle2, Paperclip, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
+import { fileToAttachment, sendLead } from '../lib/sendLead'
 
 export default function AppointmentModal({ open, onClose }) {
   const { t } = useLanguage()
   const a = t.appointment
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
   const [fileName, setFileName] = useState('')
   const [mounted, setMounted] = useState(false)
 
@@ -18,6 +21,8 @@ export default function AppointmentModal({ open, onClose }) {
   useEffect(() => {
     if (!open) {
       setSent(false)
+      setSending(false)
+      setError('')
       setFileName('')
     }
     if (!mounted) return undefined
@@ -36,9 +41,33 @@ export default function AppointmentModal({ open, onClose }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
+    setError('')
+    setSending(true)
+
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const file = data.get('file')
+
+    try {
+      const attachment = await fileToAttachment(file instanceof File ? file : null)
+      await sendLead({
+        type: 'appointment',
+        name: String(data.get('name') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        requirements: String(data.get('requirements') || '').trim(),
+        notes: String(data.get('notes') || '').trim(),
+        fileName: attachment?.filename || fileName || '',
+        attachment,
+      })
+      setSent(true)
+    } catch (err) {
+      setError(err.message || 'Something went wrong.')
+    } finally {
+      setSending(false)
+    }
   }
 
   if (!mounted) return null
@@ -67,23 +96,20 @@ export default function AppointmentModal({ open, onClose }) {
             transition={{ type: 'spring', damping: 28, stiffness: 320 }}
             className="relative z-10 flex max-h-[92svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-[0_24px_80px_rgba(12,18,25,0.28)] sm:max-h-[min(90svh,720px)] sm:rounded-[1.75rem]"
           >
-            {/* Top accent */}
-            <div className="h-1 w-full bg-gradient-to-r from-copper via-copper-light to-copper shrink-0" />
+            <div className="h-1 w-full shrink-0 bg-gradient-to-r from-copper via-copper-light to-copper" />
 
-            {/* Mobile drag hint */}
             <div className="flex justify-center pt-3 sm:hidden">
               <span className="h-1 w-10 rounded-full bg-mist" />
             </div>
 
             <div className="grid min-h-0 flex-1 lg:grid-cols-[0.9fr_1.1fr]">
-              {/* Brand panel — desktop */}
               <div className="relative hidden overflow-hidden bg-ink lg:flex lg:flex-col lg:justify-between lg:p-8">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(184,115,51,0.35),transparent_55%)]" />
                 <div className="relative">
                   <img
                     src="/culinova-logo.png"
                     alt={t.brand}
-                    className="h-10 w-auto rounded-md object-contain bg-white/95 p-1"
+                    className="h-10 w-auto rounded-md bg-white/95 object-contain p-1"
                   />
                   <h2
                     id="appointment-title"
@@ -102,14 +128,13 @@ export default function AppointmentModal({ open, onClose }) {
                 </div>
               </div>
 
-              {/* Form panel */}
               <div className="flex min-h-0 flex-col">
                 <div className="flex shrink-0 items-center justify-between gap-3 border-b border-mist px-4 py-3.5 sm:px-6 sm:py-4 lg:px-7">
                   <div className="min-w-0 lg:hidden">
-                    <p className="font-hero text-lg font-bold tracking-tight text-ink truncate">
+                    <p className="truncate font-hero text-lg font-bold tracking-tight text-ink">
                       {a.title}
                     </p>
-                    <p className="mt-0.5 text-xs text-steel truncate">{t.tagline}</p>
+                    <p className="mt-0.5 truncate text-xs text-steel">{t.tagline}</p>
                   </div>
                   <p className="hidden font-hero text-lg font-bold text-ink lg:block">{a.title}</p>
                   <button
@@ -137,10 +162,7 @@ export default function AppointmentModal({ open, onClose }) {
                     </button>
                   </div>
                 ) : (
-                  <form
-                    onSubmit={handleSubmit}
-                    className="flex min-h-0 flex-1 flex-col"
-                  >
+                  <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
                     <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 sm:space-y-5 sm:px-6 sm:py-5 lg:px-7">
                       <div className="grid gap-4 sm:grid-cols-2">
                         <Field label={a.name} name="name" required autoFocus />
@@ -157,9 +179,7 @@ export default function AppointmentModal({ open, onClose }) {
                           <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-copper shadow-sm">
                             <Paperclip size={18} />
                           </span>
-                          <span className="text-sm font-medium text-ink">
-                            {fileName || a.file}
-                          </span>
+                          <span className="text-sm font-medium text-ink">{fileName || a.file}</span>
                           <span className="text-xs text-steel-light">PDF, DOC, JPG</span>
                           <input
                             type="file"
@@ -171,14 +191,16 @@ export default function AppointmentModal({ open, onClose }) {
                       </div>
 
                       <Field label={a.notes} name="notes" as="textarea" rows={2} />
+                      {error && <p className="text-sm text-red-600">{error}</p>}
                     </div>
 
                     <div className="shrink-0 border-t border-mist bg-white/95 px-4 py-3.5 backdrop-blur-sm sm:px-6 sm:py-4 lg:px-7 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
                       <button
                         type="submit"
-                        className="w-full rounded-full bg-copper px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(184,115,51,0.28)] transition hover:bg-copper-dark active:scale-[0.99]"
+                        disabled={sending}
+                        className="w-full rounded-full bg-copper px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(184,115,51,0.28)] transition hover:bg-copper-dark active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
                       >
-                        {a.submit}
+                        {sending ? 'Sending…' : a.submit}
                       </button>
                     </div>
                   </form>

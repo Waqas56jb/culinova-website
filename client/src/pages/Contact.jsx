@@ -4,15 +4,40 @@ import { useLanguage } from '../context/LanguageContext'
 import { images } from '../data/images'
 import { FadeIn, RevealImage, Stagger, StaggerItem } from '../components/FadeIn'
 import { PageHero } from '../components/PageHero'
+import { sendLead } from '../lib/sendLead'
 
 export default function Contact() {
   const { t } = useLanguage()
   const c = t.contact
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
+    setError('')
+    setSending(true)
+
+    const form = e.currentTarget
+    const data = new FormData(form)
+
+    try {
+      await sendLead({
+        type: 'contact',
+        firstName: String(data.get('firstName') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        email: String(data.get('email') || '').trim(),
+        company: String(data.get('company') || '').trim(),
+        subject: String(data.get('subject') || '').trim(),
+        message: String(data.get('message') || '').trim(),
+      })
+      setSent(true)
+      form.reset()
+    } catch (err) {
+      setError(err.message || 'Something went wrong.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const infoItems = [
@@ -63,11 +88,13 @@ export default function Contact() {
                   </div>
                   <Field label={c.form.subject} name="subject" required />
                   <Field label={c.form.message} name="message" as="textarea" required />
+                  {error && <p className="text-sm text-red-600">{error}</p>}
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-copper px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-copper-dark"
+                    disabled={sending}
+                    className="w-full rounded-lg bg-copper px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-copper-dark disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    {c.form.submit}
+                    {sending ? 'Sending…' : c.form.submit}
                   </button>
                 </form>
               )}
