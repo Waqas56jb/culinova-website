@@ -9,17 +9,23 @@ export default function AppointmentModal({ open, onClose }) {
   const a = t.appointment
   const [sent, setSent] = useState(false)
   const [fileName, setFileName] = useState('')
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!open) {
       setSent(false)
       setFileName('')
     }
+    if (!mounted) return undefined
     document.body.style.overflow = open ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
-  }, [open])
+  }, [open, mounted])
 
   useEffect(() => {
     if (!open) return undefined
@@ -34,6 +40,8 @@ export default function AppointmentModal({ open, onClose }) {
     e.preventDefault()
     setSent(true)
   }
+
+  if (!mounted) return null
 
   return createPortal(
     <AnimatePresence>

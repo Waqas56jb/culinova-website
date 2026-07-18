@@ -3,17 +3,31 @@ import { content } from '../data/content'
 
 const LanguageContext = createContext(null)
 
+function readStoredLang() {
+  try {
+    const stored = localStorage.getItem('culinova-lang')
+    if (stored === 'ar' || stored === 'en') return stored
+  } catch {
+    /* private mode / blocked storage */
+  }
+  return 'en'
+}
+
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => localStorage.getItem('culinova-lang') || 'en')
+  const [lang, setLang] = useState(readStoredLang)
 
   useEffect(() => {
     const dir = lang === 'ar' ? 'rtl' : 'ltr'
     document.documentElement.lang = lang
     document.documentElement.dir = dir
-    localStorage.setItem('culinova-lang', lang)
+    try {
+      localStorage.setItem('culinova-lang', lang)
+    } catch {
+      /* ignore */
+    }
   }, [lang])
 
-  const t = content[lang]
+  const t = content[lang] || content.en
   const toggleLang = () => setLang((prev) => (prev === 'en' ? 'ar' : 'en'))
   const isRtl = lang === 'ar'
 

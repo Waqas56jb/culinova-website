@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -30,23 +30,17 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
         {/* Video — first on mobile so it is not clipped */}
         <div className="relative order-1 h-[46svh] min-h-[260px] p-3 pt-[4.25rem] sm:h-[50svh] sm:p-4 sm:pt-[4.75rem] lg:order-2 lg:h-auto lg:min-h-0 lg:p-4 lg:pt-20 lg:pe-4 lg:ps-0">
           <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.35)]">
-            <AnimatePresence mode="sync">
-              <motion.video
-                key={VIDEOS[active]}
-                ref={videoRef}
-                src={VIDEOS[active]}
-                className="absolute inset-0 h-full w-full object-cover"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-              />
-            </AnimatePresence>
+            <video
+              ref={videoRef}
+              key={VIDEOS[active]}
+              src={VIDEOS[active]}
+              className="absolute inset-0 h-full w-full object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
 
             <div className="absolute inset-0 bg-gradient-to-t from-[#07090d]/40 via-transparent to-transparent" />
 
@@ -170,7 +164,7 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
                     0{i + 1}
                   </span>
                   {i === active && (
-                    <motion.span layoutId="hero-line" className="hidden h-px w-8 bg-copper sm:block" />
+                    <span className="hidden h-px w-8 bg-copper sm:block" />
                   )}
                 </button>
               ))}
