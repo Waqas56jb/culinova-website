@@ -11,7 +11,6 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [modal, setModal] = useState(false)
   const location = useLocation()
-  const isHome = location.pathname === '/'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -24,19 +23,15 @@ export default function Header() {
     setOpen(false)
   }, [location.pathname])
 
-  const solid = scrolled || !isHome || open
-
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          solid
-            ? 'border-b border-ink/5 bg-snow/95 shadow-sm backdrop-blur-md'
-            : 'bg-transparent'
+        className={`fixed inset-x-0 top-0 z-50 border-b border-mist bg-white transition-shadow duration-300 ${
+          scrolled || open ? 'shadow-sm' : ''
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-[4.5rem] sm:px-6 lg:px-8">
-          <Link to="/" className="group flex shrink-0 items-center">
+          <Link to="/" className="flex shrink-0 items-center">
             <img
               src="/culinova-logo.png"
               alt={t.brand}
@@ -52,13 +47,7 @@ export default function Header() {
                 end={link.path === '/'}
                 className={({ isActive }) =>
                   `rounded-lg px-3 py-2 text-sm font-medium transition ${
-                    isActive
-                      ? solid
-                        ? 'text-copper'
-                        : 'text-copper-light'
-                      : solid
-                        ? 'text-steel hover:text-ink'
-                        : 'text-white/80 hover:text-white'
+                    isActive ? 'text-copper' : 'text-steel hover:text-ink'
                   }`
                 }
               >
@@ -71,11 +60,7 @@ export default function Header() {
             <button
               type="button"
               onClick={toggleLang}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold uppercase tracking-wider transition ${
-                solid
-                  ? 'text-steel hover:bg-mist hover:text-ink'
-                  : 'text-white/85 hover:bg-white/10 hover:text-white'
-              }`}
+              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold uppercase tracking-wider text-steel transition hover:bg-mist hover:text-ink"
               aria-label="Switch language"
             >
               <Globe size={15} />
@@ -92,9 +77,7 @@ export default function Header() {
 
             <button
               type="button"
-              className={`inline-flex rounded-lg p-2 lg:hidden ${
-                solid ? 'text-ink' : 'text-white'
-              }`}
+              className="inline-flex rounded-lg p-2 text-ink lg:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-label="Menu"
             >
@@ -104,7 +87,7 @@ export default function Header() {
         </div>
 
         {open && (
-          <div className="border-t border-mist bg-snow lg:hidden">
+          <div className="border-t border-mist bg-white lg:hidden">
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
               {navLinks.map((link) => (
                 <NavLink

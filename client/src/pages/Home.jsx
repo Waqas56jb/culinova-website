@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { images } from '../data/images'
@@ -7,6 +6,7 @@ import { FadeIn, Stagger, StaggerItem } from '../components/FadeIn'
 import { SectionHeading } from '../components/SectionHeading'
 import { useState } from 'react'
 import AppointmentModal from '../components/AppointmentModal'
+import HeroCarousel from '../components/HeroCarousel'
 
 export default function Home() {
   const { t } = useLanguage()
@@ -14,75 +14,15 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero — full bleed */}
-      <section className="relative min-h-[100svh] overflow-hidden">
-        <motion.img
-          src={images.hero}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/75 via-ink/55 to-ink/85" />
-        <div className="absolute inset-0 bg-noise opacity-40" />
-
-        <div className="relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-end px-4 pb-20 pt-32 sm:px-6 sm:pb-28 lg:px-8">
-          <motion.p
-            className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-copper-light"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            {t.hero.welcome}
-          </motion.p>
-          <motion.h1
-            className="max-w-4xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-white text-balance sm:text-5xl lg:text-7xl"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.35, duration: 0.7 }}
-          >
-            {t.brand}
-          </motion.h1>
-          <motion.p
-            className="mt-5 max-w-2xl text-lg text-white/80 sm:text-xl"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.65 }}
-          >
-            {t.hero.title}
-          </motion.p>
-          <motion.p
-            className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.65, duration: 0.6 }}
-          >
-            {t.hero.subtitle}
-          </motion.p>
-          <motion.div
-            className="mt-10 flex flex-wrap gap-3"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.55 }}
-          >
-            <button
-              type="button"
-              onClick={() => setModal(true)}
-              className="inline-flex items-center gap-2 rounded-lg bg-copper px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-copper-light hover:text-ink"
-            >
-              {t.hero.cta}
-              <ArrowRight size={16} />
-            </button>
-            <Link
-              to="/services"
-              className="inline-flex items-center rounded-lg border border-white/30 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              {t.hero.secondary}
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+      <HeroCarousel
+        welcome={t.hero.welcome}
+        brand={t.brand}
+        title={t.hero.title}
+        subtitle={t.hero.subtitle}
+        cta={t.hero.cta}
+        secondary={t.hero.secondary}
+        onCta={() => setModal(true)}
+      />
 
       {/* Who We Are */}
       <section className="relative overflow-hidden bg-snow py-20 sm:py-28">
@@ -290,13 +230,13 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setModal(true)}
-                className="rounded-lg bg-copper px-6 py-3.5 text-sm font-semibold text-white hover:bg-copper-light hover:text-ink"
+                className="rounded-full bg-copper px-7 py-3.5 text-sm font-semibold text-white shadow-[0_12px_40px_rgba(184,115,51,0.35)] hover:bg-copper-light hover:text-ink"
               >
                 {t.cta.button}
               </button>
               <Link
                 to="/contact"
-                className="rounded-lg border border-white/30 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10"
+                className="rounded-full border border-white/25 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20"
               >
                 {t.cta.contact}
               </Link>

@@ -1,22 +1,34 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { CalendarCheck, CheckCircle2, Paperclip, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 
 export default function AppointmentModal({ open, onClose }) {
   const { t } = useLanguage()
   const a = t.appointment
   const [sent, setSent] = useState(false)
+  const [fileName, setFileName] = useState('')
 
   useEffect(() => {
-    if (!open) setSent(false)
+    if (!open) {
+      setSent(false)
+      setFileName('')
+    }
     document.body.style.overflow = open ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
   }, [open])
 
-  if (!open) return null
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
 
   const handleSubmit = (e) => {
     e.preventDefault()
@@ -24,83 +36,181 @@ export default function AppointmentModal({ open, onClose }) {
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <button
-        type="button"
-        aria-label="Close overlay"
-        className="absolute inset-0 bg-ink/70 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      <div
-        role="dialog"
-        aria-modal="true"
-        className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
-      >
-        <div className="flex items-center justify-between border-b border-mist px-6 py-4">
-          <h3 className="font-display text-xl font-bold text-ink">{a.title}</h3>
-          <button
+    <AnimatePresence>
+      {open && (
+        <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4 md:p-6">
+          <motion.button
             type="button"
+            aria-label="Close overlay"
+            className="absolute inset-0 bg-ink/60 backdrop-blur-[6px]"
             onClick={onClose}
-            className="rounded-lg p-2 text-steel transition hover:bg-mist hover:text-ink"
-            aria-label={a.close}
-          >
-            <X size={20} />
-          </button>
-        </div>
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          />
 
-        {sent ? (
-          <div className="px-6 py-12 text-center">
-            <p className="text-lg text-ink">{a.success}</p>
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-6 rounded-lg bg-ink px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-ink-soft"
-            >
-              {a.close}
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 px-6 py-6">
-            <Field label={a.name} name="name" required />
-            <Field label={a.phone} name="phone" type="tel" required />
-            <Field label={a.email} name="email" type="email" required />
-            <Field label={a.requirements} name="requirements" as="textarea" />
-            <div>
-              <label className="mb-1.5 block text-sm font-medium text-ink">{a.file}</label>
-              <input
-                type="file"
-                name="file"
-                className="block w-full text-sm text-steel file:me-3 file:rounded-lg file:border-0 file:bg-mist file:px-3 file:py-2 file:text-sm file:font-medium file:text-ink"
-              />
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="appointment-title"
+            initial={{ opacity: 0, y: 48, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 32, scale: 0.98 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+            className="relative z-10 flex max-h-[92svh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[1.75rem] bg-white shadow-[0_24px_80px_rgba(12,18,25,0.28)] sm:max-h-[min(90svh,720px)] sm:rounded-[1.75rem]"
+          >
+            {/* Top accent */}
+            <div className="h-1 w-full bg-gradient-to-r from-copper via-copper-light to-copper shrink-0" />
+
+            {/* Mobile drag hint */}
+            <div className="flex justify-center pt-3 sm:hidden">
+              <span className="h-1 w-10 rounded-full bg-mist" />
             </div>
-            <Field label={a.notes} name="notes" as="textarea" />
-            <button
-              type="submit"
-              className="w-full rounded-lg bg-copper px-6 py-3 text-sm font-semibold text-white transition hover:bg-copper-dark"
-            >
-              {a.submit}
-            </button>
-          </form>
-        )}
-      </div>
-    </div>,
+
+            <div className="grid min-h-0 flex-1 lg:grid-cols-[0.9fr_1.1fr]">
+              {/* Brand panel — desktop */}
+              <div className="relative hidden overflow-hidden bg-ink lg:flex lg:flex-col lg:justify-between lg:p-8">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(184,115,51,0.35),transparent_55%)]" />
+                <div className="relative">
+                  <img
+                    src="/culinova-logo.png"
+                    alt={t.brand}
+                    className="h-10 w-auto rounded-md object-contain bg-white/95 p-1"
+                  />
+                  <h2
+                    id="appointment-title"
+                    className="mt-8 font-hero text-3xl font-bold leading-tight tracking-tight text-white"
+                  >
+                    {a.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-white/60">{t.cta.body}</p>
+                </div>
+                <div className="relative mt-10 space-y-3 text-sm text-white/70">
+                  <p className="flex items-center gap-2">
+                    <CalendarCheck size={16} className="text-copper-light" />
+                    {t.contact.phone}
+                  </p>
+                  <p>{t.contact.email}</p>
+                </div>
+              </div>
+
+              {/* Form panel */}
+              <div className="flex min-h-0 flex-col">
+                <div className="flex shrink-0 items-center justify-between gap-3 border-b border-mist px-4 py-3.5 sm:px-6 sm:py-4 lg:px-7">
+                  <div className="min-w-0 lg:hidden">
+                    <p className="font-hero text-lg font-bold tracking-tight text-ink truncate">
+                      {a.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-steel truncate">{t.tagline}</p>
+                  </div>
+                  <p className="hidden font-hero text-lg font-bold text-ink lg:block">{a.title}</p>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-mist text-steel transition hover:border-ink/15 hover:bg-snow hover:text-ink"
+                    aria-label={a.close}
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                {sent ? (
+                  <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center sm:px-8">
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-copper/10 text-copper">
+                      <CheckCircle2 size={28} />
+                    </span>
+                    <p className="mt-5 font-hero text-xl font-semibold text-ink">{a.success}</p>
+                    <button
+                      type="button"
+                      onClick={onClose}
+                      className="mt-8 rounded-full bg-ink px-8 py-3 text-sm font-semibold text-white transition hover:bg-ink-soft"
+                    >
+                      {a.close}
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={handleSubmit}
+                    className="flex min-h-0 flex-1 flex-col"
+                  >
+                    <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 sm:space-y-5 sm:px-6 sm:py-5 lg:px-7">
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        <Field label={a.name} name="name" required autoFocus />
+                        <Field label={a.phone} name="phone" type="tel" required />
+                      </div>
+                      <Field label={a.email} name="email" type="email" required />
+                      <Field label={a.requirements} name="requirements" as="textarea" rows={3} />
+
+                      <div>
+                        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-steel">
+                          {a.file}
+                        </label>
+                        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-mist bg-snow px-4 py-5 text-center transition hover:border-copper/40 hover:bg-white sm:py-6">
+                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-copper shadow-sm">
+                            <Paperclip size={18} />
+                          </span>
+                          <span className="text-sm font-medium text-ink">
+                            {fileName || a.file}
+                          </span>
+                          <span className="text-xs text-steel-light">PDF, DOC, JPG</span>
+                          <input
+                            type="file"
+                            name="file"
+                            className="sr-only"
+                            onChange={(e) => setFileName(e.target.files?.[0]?.name || '')}
+                          />
+                        </label>
+                      </div>
+
+                      <Field label={a.notes} name="notes" as="textarea" rows={2} />
+                    </div>
+
+                    <div className="shrink-0 border-t border-mist bg-white/95 px-4 py-3.5 backdrop-blur-sm sm:px-6 sm:py-4 lg:px-7 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+                      <button
+                        type="submit"
+                        className="w-full rounded-full bg-copper px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_30px_rgba(184,115,51,0.28)] transition hover:bg-copper-dark active:scale-[0.99]"
+                      >
+                        {a.submit}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>,
     document.body,
   )
 }
 
-function Field({ label, name, type = 'text', as, required }) {
+function Field({ label, name, type = 'text', as, required, rows = 3, autoFocus }) {
   const cls =
-    'w-full rounded-lg border border-mist bg-snow px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-copper focus:ring-2 focus:ring-copper/20'
+    'w-full rounded-xl border border-mist bg-snow px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-steel-light focus:border-copper focus:bg-white focus:ring-4 focus:ring-copper/10'
 
   return (
-    <div>
-      <label htmlFor={name} className="mb-1.5 block text-sm font-medium text-ink">
+    <div className="min-w-0">
+      <label htmlFor={name} className="mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-steel">
         {label}
       </label>
       {as === 'textarea' ? (
-        <textarea id={name} name={name} rows={3} className={cls} required={required} />
+        <textarea
+          id={name}
+          name={name}
+          rows={rows}
+          className={`${cls} resize-none`}
+          required={required}
+        />
       ) : (
-        <input id={name} name={name} type={type} className={cls} required={required} />
+        <input
+          id={name}
+          name={name}
+          type={type}
+          className={cls}
+          required={required}
+          autoFocus={autoFocus}
+        />
       )}
     </div>
   )
