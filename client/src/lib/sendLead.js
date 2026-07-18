@@ -14,6 +14,7 @@ async function fileToAttachment(file) {
     filename: file.name,
     content: btoa(binary),
     encoding: 'base64',
+    contentType: file.type || undefined,
   }
 }
 
