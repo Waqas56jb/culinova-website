@@ -34,4 +34,7 @@ export const images = {
   blog6: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1200&q=80',
   network: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=80',
   culinovaSite: 'https://culinova.sa/wp-content/uploads/2026/04/WhatsApp-13-1-1200x835.webp',
+  projectZuha: '/project1.png',
+  projectWorthTharawat: '/project2.png',
+  projectBaraya: '/project3.png',
 }

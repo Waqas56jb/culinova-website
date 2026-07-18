@@ -121,7 +121,56 @@ export const content = {
       title: 'Environments We Have Engineered',
       subtitle: 'A selection of kitchen and laundry projects delivered across the Kingdom.',
       viewAll: 'View All Projects',
+      scopeLabel: 'Project Scope',
+      resultLabel: 'Result',
       items: [
+        {
+          slug: 'zuha-hotel',
+          title: 'ZUHA Hotel',
+          location: 'Riyadh, Saudi Arabia',
+          category: 'Professional Kitchen',
+          image: images.projectZuha,
+          desc: 'CULINOVA delivered professional kitchen and laundry engineering solutions tailored to the operational requirements of a modern hospitality environment, supporting efficient foodservice operations and guest services.',
+          scope: [
+            'Commercial kitchen equipment supply',
+            'Kitchen workflow optimization',
+            'Installation and commissioning support',
+          ],
+          result:
+            'The project contributed to an efficient hospitality operation by combining engineering performance, operational reliability, and long-term maintainability.',
+        },
+        {
+          slug: 'worth-tharawat-hotel',
+          title: 'Worth Tharawat Hotel',
+          location: 'Madinah, Saudi Arabia',
+          category: 'Hotel Kitchen & Laundry Solutions',
+          image: images.projectWorthTharawat,
+          desc: 'CULINOVA provided integrated commercial kitchen and laundry solutions designed to support the operational standards of a premium hospitality facility serving guests and visitors in Madinah.',
+          scope: [
+            'Commercial kitchen equipment',
+            'Laundry systems',
+            'Food preparation and storage solutions',
+            'Installation and commissioning',
+          ],
+          result:
+            'The delivered systems enhanced operational efficiency while ensuring reliable daily performance and compliance with hospitality industry requirements.',
+        },
+        {
+          slug: 'baraya-extended-care-hospital',
+          title: 'Baraya Extended Care Hospital',
+          location: 'Al Madinah, Saudi Arabia',
+          category: 'Healthcare Kitchen & Laundry Solutions',
+          image: images.projectBaraya,
+          desc: 'CULINOVA delivered integrated commercial kitchen and laundry solutions for an extended care and rehabilitation hospital, supporting the operational requirements of long-term healthcare services with a strong focus on hygiene, efficiency, and patient safety.',
+          scope: [
+            'Commercial kitchen equipment',
+            'Healthcare laundry systems',
+            'HACCP-compliant workflow planning',
+            'Installation and commissioning support',
+          ],
+          result:
+            'The project delivered reliable foodservice and laundry infrastructure designed to support continuous healthcare operations while meeting the demanding standards of extended care facilities.',
+        },
         {
           slug: 'al-sayed-fish-market',
           title: 'Al Sayed Fish Market',
@@ -446,7 +495,56 @@ export const content = {
       title: 'بيئات هندسناها',
       subtitle: 'مجموعة من مشاريع المطابخ والمغاسل المنجزة في أنحاء المملكة.',
       viewAll: 'عرض جميع المشاريع',
+      scopeLabel: 'نطاق المشروع',
+      resultLabel: 'النتيجة',
       items: [
+        {
+          slug: 'zuha-hotel',
+          title: 'فندق زُها',
+          location: 'الرياض، المملكة العربية السعودية',
+          category: 'مطبخ احترافي',
+          image: images.projectZuha,
+          desc: 'قدّمت كولينوفا حلول هندسة مطابخ ومغاسل احترافية مصممة وفق المتطلبات التشغيلية لبيئة ضيافة حديثة، لدعم كفاءة خدمات التغذية وخدمات الضيوف.',
+          scope: [
+            'توريد معدات المطابخ التجارية',
+            'تحسين تدفق عمل المطبخ',
+            'دعم التركيب والتشغيل',
+          ],
+          result:
+            'ساهم المشروع في تشغيل ضيافة أكثر كفاءة من خلال الجمع بين الأداء الهندسي والموثوقية التشغيلية وسهولة الصيانة على المدى الطويل.',
+        },
+        {
+          slug: 'worth-tharawat-hotel',
+          title: 'فندق وورث ثروات',
+          location: 'المدينة المنورة، المملكة العربية السعودية',
+          category: 'حلول مطابخ ومغاسل الفنادق',
+          image: images.projectWorthTharawat,
+          desc: 'وفّرت كولينوفا حلولاً متكاملة للمطابخ والمغاسل التجارية لدعم المعايير التشغيلية لمنشأة ضيافة راقية تخدم الضيوف والزوار في المدينة المنورة.',
+          scope: [
+            'معدات المطابخ التجارية',
+            'أنظمة المغاسل',
+            'حلول تحضير وتخزين الطعام',
+            'التركيب والتشغيل',
+          ],
+          result:
+            'عزّزت الأنظمة المنجزة الكفاءة التشغيلية مع ضمان أداء يومي موثوق والامتثال لمتطلبات قطاع الضيافة.',
+        },
+        {
+          slug: 'baraya-extended-care-hospital',
+          title: 'مستشفى باريا للرعاية الممتدة',
+          location: 'المدينة المنورة، المملكة العربية السعودية',
+          category: 'حلول مطابخ ومغاسل الرعاية الصحية',
+          image: images.projectBaraya,
+          desc: 'قدّمت كولينوفا حلولاً متكاملة للمطابخ والمغاسل التجارية لمستشفى رعاية ممتدة وإعادة تأهيل، لدعم متطلبات التشغيل طويل الأمد مع تركيز قوي على النظافة والكفاءة وسلامة المرضى. يعد باريا مركزاً متخصصاً في الرعاية الممتدة وإعادة التأهيل.',
+          scope: [
+            'معدات المطابخ التجارية',
+            'أنظمة مغاسل الرعاية الصحية',
+            'تخطيط تدفق عمل متوافق مع HACCP',
+            'دعم التركيب والتشغيل',
+          ],
+          result:
+            'قدّم المشروع بنية تحتية موثوقة للتغذية والمغاسل لدعم عمليات الرعاية الصحية المستمرة مع تلبية معايير مرافق الرعاية الممتدة.',
+        },
         {
           slug: 'al-sayed-fish-market',
           title: 'سوق السيد للأسماك',

@@ -10,7 +10,7 @@ export default function Projects() {
   return (
     <>
       <PageHero
-        image={images.restaurant}
+        image={images.projectWorthTharawat}
         eyebrow={t.projects.eyebrow}
         title={t.projects.title}
         subtitle={t.projects.subtitle}
