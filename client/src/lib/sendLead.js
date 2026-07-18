@@ -17,7 +17,9 @@ async function fileToAttachment(file) {
   }
 }
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+const API_BASE = (
+  import.meta.env.VITE_API_URL || 'https://culinova-website-server.vercel.app'
+).replace(/\/$/, '')
 
 export async function sendLead(payload) {
   const res = await fetch(`${API_BASE}/api/send-mail`, {

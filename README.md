@@ -23,8 +23,10 @@ Optional: point forms to a deployed API
 
 ```env
 # client/.env
-VITE_API_URL=https://your-api.vercel.app
+VITE_API_URL=https://culinova-website-server.vercel.app
 ```
+
+By default the frontend already uses that API URL.
 
 Deploy on Vercel with **Root Directory** = `client`.
 
