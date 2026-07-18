@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'Syne', sans-serif;
-  --font-hero: 'Space Grotesk', sans-serif;
-  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Stack Sans Headline', sans-serif;
+  --font-hero: 'Stack Sans Headline', sans-serif;
+  --font-sans: 'Stack Sans Text', 'Stack Sans Headline', sans-serif;
 
   --color-ink: #0c1219;
   --color-ink-soft: #1a2330;
