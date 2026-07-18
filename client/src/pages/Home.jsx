@@ -34,9 +34,6 @@ export default function Home() {
                 src={images.culinovaSite}
                 alt="Culinova professional kitchen"
                 className="aspect-[4/3] w-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.src = images.about
-                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
             </div>
