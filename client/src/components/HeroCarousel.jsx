@@ -113,7 +113,20 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="grid min-h-[100svh] lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+      {/* Kitchen photo + dark wash behind the whole hero */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        <img
+          src="/image.png"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+          decoding="async"
+        />
+        <div className="absolute inset-0 bg-[#07090d]/82" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07090d]/95 via-[#07090d]/75 to-[#07090d]/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-transparent to-[#07090d]/50" />
+      </div>
+
+      <div className="relative z-10 grid min-h-[100svh] lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         <div className="relative order-1 h-[46svh] min-h-[260px] p-3 pt-[4.25rem] sm:h-[50svh] sm:p-4 sm:pt-[4.75rem] lg:order-2 lg:h-auto lg:min-h-0 lg:p-4 lg:pt-20 lg:pe-4 lg:ps-0">
           <motion.div
             className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0c1219] shadow-[0_16px_50px_rgba(0,0,0,0.35)]"
@@ -181,8 +194,8 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
           </motion.div>
         </div>
 
-        <div className="relative order-2 z-10 flex flex-col justify-center border-b border-white/5 px-4 py-8 sm:px-6 sm:py-10 lg:order-1 lg:border-b-0 lg:border-e lg:border-white/5 lg:px-10 lg:py-10 lg:pt-24 xl:px-14">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(184,115,51,0.14),transparent_55%)]" />
+        <div className="relative order-2 z-10 flex flex-col justify-center border-b border-white/5 px-4 py-8 sm:px-6 sm:py-10 lg:order-1 lg:border-b-0 lg:border-e lg:border-white/10 lg:px-10 lg:py-10 lg:pt-24 xl:px-14">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(184,115,51,0.12),transparent_55%)]" />
 
           <motion.div
             className="relative max-w-xl"
