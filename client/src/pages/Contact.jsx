@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { images } from '../data/images'
-import { FadeIn } from '../components/FadeIn'
+import { FadeIn, RevealImage, Stagger, StaggerItem } from '../components/FadeIn'
 import { PageHero } from '../components/PageHero'
 
 export default function Contact() {
@@ -15,28 +15,40 @@ export default function Contact() {
     setSent(true)
   }
 
+  const infoItems = [
+    { icon: Phone, label: c.form.phone, value: c.phone, href: `tel:${c.phone.replace(/\s/g, '')}` },
+    { icon: Mail, label: c.form.email, value: c.email, href: `mailto:${c.email}` },
+    { icon: MapPin, label: c.addressLabel, value: c.address },
+  ]
+
   return (
     <>
       <PageHero image={images.contact} eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
 
       <section className="bg-snow py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <FadeIn>
-            <div className="space-y-4 sm:space-y-6">
-              <Info icon={Phone} label={c.form.phone} value={c.phone} href={`tel:${c.phone.replace(/\s/g, '')}`} />
-              <Info icon={Mail} label={c.form.email} value={c.email} href={`mailto:${c.email}`} />
-              <Info icon={MapPin} label={c.addressLabel} value={c.address} />
-              <p className="text-sm text-steel-light">{c.cr}</p>
-            </div>
-            <img
-              src={images.about}
-              alt=""
-              className="mt-8 aspect-[16/10] w-full rounded-xl object-cover sm:mt-10 sm:rounded-2xl"
-            />
-          </FadeIn>
+          <div>
+            <Stagger className="space-y-4 sm:space-y-6" stagger={0.1}>
+              {infoItems.map((item) => (
+                <StaggerItem key={item.label}>
+                  <Info {...item} />
+                </StaggerItem>
+              ))}
+            </Stagger>
+            <FadeIn delay={0.2}>
+              <p className="mt-4 text-sm text-steel-light sm:mt-6">{c.cr}</p>
+            </FadeIn>
+            <RevealImage className="mt-8 rounded-xl sm:mt-10 sm:rounded-2xl" delay={0.15}>
+              <img
+                src={images.about}
+                alt=""
+                className="aspect-[16/10] w-full rounded-xl object-cover sm:rounded-2xl"
+              />
+            </RevealImage>
+          </div>
 
-          <FadeIn delay={0.1}>
-            <div className="rounded-xl bg-white p-4 sm:rounded-2xl sm:p-6 md:p-8">
+          <FadeIn delay={0.12} direction="left">
+            <div className="rounded-xl bg-white p-4 shadow-sm sm:rounded-2xl sm:p-6 md:p-8">
               {sent ? (
                 <p className="py-16 text-center text-lg text-ink">{c.form.success}</p>
               ) : (
@@ -72,7 +84,7 @@ function Info({ icon: Icon, label, value, href }) {
   return (
     <Comp
       href={href}
-      className="flex items-start gap-4 rounded-2xl bg-white p-5 transition hover:bg-mist/60"
+      className="flex items-start gap-4 rounded-2xl bg-white p-5 transition hover:-translate-y-0.5 hover:bg-mist/60"
     >
       <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mist text-copper">
         <Icon size={20} />

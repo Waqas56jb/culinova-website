@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
-import { FadeIn } from '../components/FadeIn'
+import { FadeIn, RevealImage } from '../components/FadeIn'
 import { PageHero } from '../components/PageHero'
 
 export default function BlogPost() {
@@ -34,7 +34,17 @@ export default function BlogPost() {
               <ArrowLeft size={16} className={isRtl ? 'rotate-180' : ''} />
               {t.nav.blog}
             </Link>
-            <img src={post.image} alt={post.title} className="aspect-[16/9] w-full rounded-2xl object-cover" />
+          </FadeIn>
+
+          <RevealImage className="rounded-2xl" delay={0.08}>
+            <img
+              src={post.image}
+              alt={post.title}
+              className="aspect-[16/9] w-full rounded-2xl object-cover"
+            />
+          </RevealImage>
+
+          <FadeIn delay={0.15}>
             <div className="prose prose-lg mt-10 max-w-none">
               <p className="text-lg leading-relaxed text-steel">{post.body}</p>
             </div>

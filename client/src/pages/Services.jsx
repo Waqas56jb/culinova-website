@@ -20,12 +20,12 @@ export default function Services() {
 
       <section className="bg-snow py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
             {t.services.items.map((item) => (
               <StaggerItem key={item.slug}>
                 <Link
                   to={`/services/${item.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white transition hover:-translate-y-1"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white transition duration-500 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-ink/5"
                 >
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
@@ -59,10 +59,10 @@ export default function Services() {
           <FadeIn>
             <SectionHeading eyebrow={t.principles.eyebrow} title={t.principles.title} center />
           </FadeIn>
-          <Stagger className="mt-14 grid gap-8 md:grid-cols-3">
+          <Stagger className="mt-14 grid gap-8 md:grid-cols-3" stagger={0.12}>
             {t.principles.items.map((item, i) => (
               <StaggerItem key={item.title}>
-                <div className="rounded-2xl border border-mist bg-snow p-8">
+                <div className="rounded-2xl border border-mist bg-snow p-8 transition duration-500 hover:-translate-y-1 hover:border-copper/30">
                   <p className="font-display text-4xl font-bold text-copper/30">0{i + 1}</p>
                   <h3 className="mt-4 font-display text-xl font-bold text-ink">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-steel">{item.desc}</p>

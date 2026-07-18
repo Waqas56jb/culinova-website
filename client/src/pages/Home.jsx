@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { images } from '../data/images'
 import { FadeIn, RevealImage, Stagger, StaggerItem } from '../components/FadeIn'
+import { RevealCopy } from '../components/TextReveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { useState } from 'react'
 import AppointmentModal from '../components/AppointmentModal'
@@ -45,11 +46,11 @@ export default function Home() {
             <FadeIn>
               <SectionHeading eyebrow={t.whoWeAre.eyebrow} title={t.whoWeAre.title} />
             </FadeIn>
-            <FadeIn delay={0.12}>
-              <p className="mt-4 text-sm leading-relaxed text-steel sm:mt-6 sm:text-base lg:text-lg">
+            <RevealCopy delay={0.15} className="mt-4 sm:mt-6">
+              <p className="text-sm leading-relaxed text-steel sm:text-base lg:text-lg">
                 {t.whoWeAre.body}
               </p>
-            </FadeIn>
+            </RevealCopy>
             <Stagger className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-6" delay={0.18}>
               {t.whoWeAre.stats.map((s) => (
                 <StaggerItem key={s.label}>

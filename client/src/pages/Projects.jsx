@@ -18,10 +18,13 @@ export default function Projects() {
 
       <section className="bg-snow py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
             {t.projects.items.map((p) => (
               <StaggerItem key={p.slug}>
-                <Link to={`/projects/${p.slug}`} className="group block overflow-hidden rounded-2xl bg-white">
+                <Link
+                  to={`/projects/${p.slug}`}
+                  className="group block overflow-hidden rounded-2xl bg-white transition duration-500 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-ink/5"
+                >
                   <div className="aspect-[4/3] overflow-hidden">
                     <img
                       src={p.image}

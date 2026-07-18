@@ -1,4 +1,4 @@
-import { useReducedMotion } from 'framer-motion'
+import { useReducedMotion, motion } from 'framer-motion'
 import { images } from '../data/images'
 
 const logoClass =
@@ -30,7 +30,14 @@ export default function BrandMarquee() {
   const logos = images.brands
 
   return (
-    <section className="border-y border-mist/80 bg-white py-8 sm:py-10" aria-label="Brand partners">
+    <motion.section
+      className="border-y border-mist/80 bg-white py-8 sm:py-10"
+      aria-label="Brand partners"
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-16" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-16" />
@@ -54,6 +61,6 @@ export default function BrandMarquee() {
           </div>
         )}
       </div>
-    </section>
+    </motion.section>
   )
 }

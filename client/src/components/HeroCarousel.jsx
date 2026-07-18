@@ -1,14 +1,51 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const VIDEOS = ['/1.mp4', '/2.mp4', '/3.mp4', '/4.mp4']
+const ease = [0.16, 1, 0.3, 1]
+
+const container = {
+  hidden: {},
+  show: {
+    transition: { staggerChildren: 0.11, delayChildren: 0.12 },
+  },
+}
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 28, filter: 'blur(8px)' },
+  show: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: { duration: 0.85, ease },
+  },
+}
+
+const clipUp = {
+  hidden: { y: '115%', opacity: 0 },
+  show: {
+    y: '0%',
+    opacity: 1,
+    transition: { duration: 0.95, ease },
+  },
+}
+
+const lineDraw = {
+  hidden: { scaleX: 0, opacity: 0 },
+  show: {
+    scaleX: 1,
+    opacity: 1,
+    transition: { duration: 0.9, ease },
+  },
+}
 
 export default function HeroCarousel({ welcome, brand, title, subtitle, cta, secondary, onCta }) {
   const [active, setActive] = useState(() => Math.floor(Math.random() * VIDEOS.length))
   const [paused, setPaused] = useState(false)
   const videoRef = useRef(null)
+  const reduce = useReducedMotion()
 
   useEffect(() => {
     if (paused) return undefined
@@ -20,6 +57,8 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
     videoRef.current?.play().catch(() => {})
   }, [active])
 
+  const brandLetters = String(brand || '').split('')
+
   return (
     <section
       className="relative min-h-[100svh] overflow-hidden bg-[#07090d] lg:h-[100svh] lg:max-h-[100svh]"
@@ -29,7 +68,12 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
       <div className="grid min-h-[100svh] lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
         {/* Video — first on mobile so it is not clipped */}
         <div className="relative order-1 h-[46svh] min-h-[260px] p-3 pt-[4.25rem] sm:h-[50svh] sm:p-4 sm:pt-[4.75rem] lg:order-2 lg:h-auto lg:min-h-0 lg:p-4 lg:pt-20 lg:pe-4 lg:ps-0">
-          <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.35)]">
+          <motion.div
+            className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 shadow-[0_16px_50px_rgba(0,0,0,0.35)]"
+            initial={reduce ? false : { opacity: 0, scale: 1.04 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.1, ease }}
+          >
             <video
               ref={videoRef}
               key={VIDEOS[active]}
@@ -74,62 +118,74 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Copy */}
         <div className="relative order-2 z-10 flex flex-col justify-center border-b border-white/5 px-4 py-8 sm:px-6 sm:py-10 lg:order-1 lg:border-b-0 lg:border-e lg:border-white/5 lg:px-10 lg:py-10 lg:pt-24 xl:px-14">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_0%_50%,rgba(184,115,51,0.14),transparent_55%)]" />
 
-          <div className="relative max-w-xl">
-            <motion.p
-              className="font-hero text-[10px] font-semibold uppercase tracking-[0.28em] text-copper sm:tracking-[0.38em] sm:text-[11px]"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              {welcome}
-            </motion.p>
+          <motion.div
+            className="relative max-w-xl"
+            initial="hidden"
+            animate="show"
+            variants={reduce ? undefined : container}
+          >
+            <div className="overflow-hidden">
+              <motion.p
+                className="font-hero text-[10px] font-semibold uppercase tracking-[0.28em] text-copper sm:tracking-[0.38em] sm:text-[11px]"
+                variants={reduce ? undefined : clipUp}
+              >
+                {welcome}
+              </motion.p>
+            </div>
 
-            <motion.h1
-              className="mt-3 font-hero text-[clamp(2.4rem,9vw,5rem)] font-bold leading-[0.9] tracking-[-0.05em] text-white sm:mt-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.7 }}
-            >
-              {brand}
-            </motion.h1>
+            <h1 className="mt-3 font-hero text-[clamp(2.4rem,9vw,5rem)] font-bold leading-[0.9] tracking-[-0.05em] text-white sm:mt-4">
+              <span className="sr-only">{brand}</span>
+              <span aria-hidden className="flex flex-wrap">
+                {brandLetters.map((char, i) => (
+                  <span key={`${char}-${i}`} className="inline-block overflow-hidden">
+                    <motion.span
+                      className="inline-block will-change-transform"
+                      initial={reduce ? false : { y: '120%', opacity: 0 }}
+                      animate={{ y: '0%', opacity: 1 }}
+                      transition={{
+                        duration: 0.85,
+                        delay: 0.2 + i * 0.035,
+                        ease,
+                      }}
+                    >
+                      {char === ' ' ? '\u00A0' : char}
+                    </motion.span>
+                  </span>
+                ))}
+              </span>
+            </h1>
 
             <motion.div
-              className="mt-4 h-px w-14 bg-gradient-to-r from-copper to-transparent sm:mt-5 sm:w-16"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ delay: 0.25, duration: 0.6 }}
-              style={{ transformOrigin: 'left' }}
+              className="mt-4 h-px w-14 origin-left bg-gradient-to-r from-copper to-transparent sm:mt-5 sm:w-16"
+              variants={reduce ? undefined : lineDraw}
             />
 
-            <motion.p
-              className="mt-4 font-hero text-[0.95rem] font-medium leading-snug text-white/85 sm:mt-5 sm:text-lg lg:text-xl"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.22, duration: 0.55 }}
-            >
-              {title}
-            </motion.p>
+            <div className="mt-4 overflow-hidden sm:mt-5">
+              <motion.p
+                className="font-hero text-[0.95rem] font-medium leading-snug text-white/85 sm:text-lg lg:text-xl"
+                variants={reduce ? undefined : clipUp}
+              >
+                {title}
+              </motion.p>
+            </div>
 
             <motion.p
               className="mt-3 max-w-md text-sm leading-relaxed text-white/50"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35, duration: 0.5 }}
+              variants={reduce ? undefined : fadeUp}
             >
               {subtitle}
             </motion.p>
 
             <motion.div
               className="mt-6 flex flex-wrap gap-2.5 sm:mt-7 sm:gap-3"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45, duration: 0.5 }}
+              variants={reduce ? undefined : fadeUp}
             >
               <button
                 type="button"
@@ -148,7 +204,10 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
               </Link>
             </motion.div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-9">
+            <motion.div
+              className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-9"
+              variants={reduce ? undefined : fadeUp}
+            >
               {VIDEOS.map((src, i) => (
                 <button
                   key={src}
@@ -163,13 +222,11 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
                   >
                     0{i + 1}
                   </span>
-                  {i === active && (
-                    <span className="hidden h-px w-8 bg-copper sm:block" />
-                  )}
+                  {i === active && <span className="hidden h-px w-8 bg-copper sm:block" />}
                 </button>
               ))}
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>

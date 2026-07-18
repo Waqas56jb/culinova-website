@@ -32,25 +32,29 @@ export default function Equipment() {
               </StaggerItem>
             ))}
           </Stagger>
-          <FadeIn delay={0.1}>
-            <p className="text-lg leading-relaxed text-steel">{e.subtitle}</p>
-            <Stagger className="mt-8 space-y-3">
+          <div>
+            <FadeIn delay={0.08} direction="left">
+              <p className="text-lg leading-relaxed text-steel">{e.subtitle}</p>
+            </FadeIn>
+            <Stagger className="mt-8 space-y-3" delay={0.12}>
               {e.points.map((point) => (
                 <StaggerItem key={point}>
-                  <div className="flex items-start gap-3 rounded-xl bg-white p-4">
+                  <div className="flex items-start gap-3 rounded-xl bg-white p-4 transition hover:-translate-y-0.5">
                     <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-copper" />
                     <span className="text-sm text-ink">{point}</span>
                   </div>
                 </StaggerItem>
               ))}
             </Stagger>
-            <Link
-              to="/contact"
-              className="mt-8 inline-flex rounded-lg bg-ink px-6 py-3.5 text-sm font-semibold text-white hover:bg-ink-soft"
-            >
-              {t.cta.contact}
-            </Link>
-          </FadeIn>
+            <FadeIn delay={0.2}>
+              <Link
+                to="/contact"
+                className="mt-8 inline-flex rounded-lg bg-ink px-6 py-3.5 text-sm font-semibold text-white hover:bg-ink-soft"
+              >
+                {t.cta.contact}
+              </Link>
+            </FadeIn>
+          </div>
         </div>
       </section>
 

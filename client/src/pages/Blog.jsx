@@ -14,10 +14,10 @@ export default function Blog() {
 
       <section className="bg-snow py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Stagger className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
             {b.posts.map((post) => (
               <StaggerItem key={post.slug}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white">
+                <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white transition duration-500 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-ink/5">
                   <Link to={`/blog/${post.slug}`} className="aspect-[16/10] overflow-hidden">
                     <img
                       src={post.image}
