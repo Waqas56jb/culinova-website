@@ -11,9 +11,9 @@ export default function Layout() {
   }, [pathname])
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex min-h-svh flex-col overflow-x-hidden">
       <Header />
-      <main className="flex-1">
+      <main className="w-full flex-1 overflow-x-hidden">
         <Outlet />
       </main>
       <Footer />

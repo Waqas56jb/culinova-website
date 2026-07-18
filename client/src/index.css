@@ -20,6 +20,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
@@ -29,10 +30,21 @@
     background-color: var(--color-snow);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   #root {
     min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  video {
+    max-width: 100%;
   }
 
   h1,
@@ -42,6 +54,7 @@
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: -0.02em;
+    overflow-wrap: break-word;
   }
 
   ::selection {

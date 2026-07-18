@@ -24,20 +24,20 @@ export default function ServiceDetail() {
     <>
       <PageHero image={item.image} eyebrow={t.services.eyebrow} title={item.title} subtitle={item.desc} />
 
-      <section className="bg-snow py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_320px] lg:gap-12 lg:px-8">
+      <section className="bg-snow py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_300px] lg:gap-12 lg:px-8 xl:grid-cols-[1fr_320px]">
           <FadeIn>
             <Link
               to="/services"
-              className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-steel hover:text-copper"
+              className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-steel hover:text-copper sm:mb-8"
             >
               <ArrowLeft size={16} className={isRtl ? 'rotate-180' : ''} />
               {t.nav.services}
             </Link>
-            <div className="overflow-hidden rounded-2xl">
+            <div className="overflow-hidden rounded-xl sm:rounded-2xl">
               <img src={item.image} alt={item.title} className="aspect-[16/9] w-full object-cover" />
             </div>
-            <div className="mt-10 space-y-6 text-base leading-relaxed text-steel">
+            <div className="mt-6 space-y-4 text-sm leading-relaxed text-steel sm:mt-10 sm:space-y-6 sm:text-base">
               <p>{item.desc}</p>
               <p>{t.whoWeAre.body}</p>
             </div>

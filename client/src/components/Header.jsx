@@ -35,7 +35,7 @@ export default function Header() {
             <img
               src="/culinova-logo.png"
               alt={t.brand}
-              className="h-9 w-auto object-contain sm:h-11"
+              className="h-8 w-auto max-w-[140px] object-contain sm:h-10 sm:max-w-[180px] md:h-11"
             />
           </Link>
 
@@ -87,7 +87,7 @@ export default function Header() {
         </div>
 
         {open && (
-          <div className="border-t border-mist bg-white lg:hidden">
+          <div className="max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-mist bg-white lg:hidden">
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6">
               {navLinks.map((link) => (
                 <NavLink

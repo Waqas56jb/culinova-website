@@ -19,10 +19,10 @@ export default function Contact() {
     <>
       <PageHero image={images.contact} eyebrow={c.eyebrow} title={c.title} subtitle={c.subtitle} />
 
-      <section className="bg-snow py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+      <section className="bg-snow py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:px-8">
           <FadeIn>
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               <Info icon={Phone} label={c.form.phone} value={c.phone} href={`tel:${c.phone.replace(/\s/g, '')}`} />
               <Info icon={Mail} label={c.form.email} value={c.email} href={`mailto:${c.email}`} />
               <Info icon={MapPin} label={c.addressLabel} value={c.address} />
@@ -31,12 +31,12 @@ export default function Contact() {
             <img
               src={images.about}
               alt=""
-              className="mt-10 aspect-[16/10] w-full rounded-2xl object-cover"
+              className="mt-8 aspect-[16/10] w-full rounded-xl object-cover sm:mt-10 sm:rounded-2xl"
             />
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="rounded-2xl bg-white p-6 sm:p-8">
+            <div className="rounded-xl bg-white p-4 sm:rounded-2xl sm:p-6 md:p-8">
               {sent ? (
                 <p className="py-16 text-center text-lg text-ink">{c.form.success}</p>
               ) : (

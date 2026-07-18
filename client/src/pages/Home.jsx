@@ -25,11 +25,11 @@ export default function Home() {
       />
 
       {/* Who We Are */}
-      <section className="relative overflow-hidden bg-snow py-20 sm:py-28">
+      <section className="relative overflow-hidden bg-snow py-14 sm:py-20 lg:py-28">
         <div className="pointer-events-none absolute inset-0 bg-grid-subtle opacity-60" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
           <FadeIn>
-            <div className="relative overflow-hidden rounded-2xl">
+            <div className="relative overflow-hidden rounded-xl sm:rounded-2xl">
               <img
                 src={images.culinovaSite}
                 alt="Culinova professional kitchen"
@@ -43,12 +43,16 @@ export default function Home() {
           </FadeIn>
           <FadeIn delay={0.1}>
             <SectionHeading eyebrow={t.whoWeAre.eyebrow} title={t.whoWeAre.title} />
-            <p className="mt-6 text-base leading-relaxed text-steel sm:text-lg">{t.whoWeAre.body}</p>
-            <div className="mt-10 grid grid-cols-2 gap-6">
+            <p className="mt-4 text-sm leading-relaxed text-steel sm:mt-6 sm:text-base lg:text-lg">
+              {t.whoWeAre.body}
+            </p>
+            <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-6">
               {t.whoWeAre.stats.map((s) => (
                 <div key={s.label}>
-                  <p className="font-display text-3xl font-bold text-copper sm:text-4xl">{s.value}</p>
-                  <p className="mt-1 text-sm text-steel">{s.label}</p>
+                  <p className="font-display text-2xl font-bold text-copper sm:text-3xl lg:text-4xl">
+                    {s.value}
+                  </p>
+                  <p className="mt-1 text-xs text-steel sm:text-sm">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -57,7 +61,7 @@ export default function Home() {
       </section>
 
       {/* Services */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <SectionHeading
@@ -67,12 +71,12 @@ export default function Home() {
               center
             />
           </FadeIn>
-          <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
             {t.services.items.map((item) => (
               <StaggerItem key={item.slug}>
                 <Link
                   to={`/services/${item.slug}`}
-                  className="group block overflow-hidden rounded-2xl bg-snow transition hover:-translate-y-1"
+                  className="group block overflow-hidden rounded-xl bg-snow transition hover:-translate-y-1 sm:rounded-2xl"
                 >
                   <div className="aspect-[16/10] overflow-hidden">
                     <img
@@ -82,8 +86,8 @@ export default function Home() {
                       loading="lazy"
                     />
                   </div>
-                  <div className="p-6">
-                    <h3 className="font-display text-xl font-bold text-ink group-hover:text-copper">
+                  <div className="p-4 sm:p-6">
+                    <h3 className="font-display text-lg font-bold text-ink group-hover:text-copper sm:text-xl">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-steel">{item.desc}</p>
@@ -96,7 +100,7 @@ export default function Home() {
       </section>
 
       {/* Principles */}
-      <section className="relative overflow-hidden bg-ink py-20 text-white sm:py-28">
+      <section className="relative overflow-hidden bg-ink py-14 text-white sm:py-20 lg:py-28">
         <div
           className="absolute inset-0 opacity-30"
           style={{
@@ -115,13 +119,13 @@ export default function Home() {
               center
             />
           </FadeIn>
-          <Stagger className="mt-14 grid gap-8 md:grid-cols-3">
+          <Stagger className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-3">
             {t.principles.items.map((item, i) => (
               <StaggerItem key={item.title}>
-                <div className="border-t border-copper/50 pt-6">
-                  <p className="font-display text-5xl font-bold text-copper/40">0{i + 1}</p>
-                  <h3 className="mt-4 font-display text-xl font-bold">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/65">{item.desc}</p>
+                <div className="border-t border-copper/50 pt-5 sm:pt-6">
+                  <p className="font-display text-4xl font-bold text-copper/40 sm:text-5xl">0{i + 1}</p>
+                  <h3 className="mt-3 font-display text-lg font-bold sm:mt-4 sm:text-xl">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65 sm:mt-3">{item.desc}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -130,13 +134,13 @@ export default function Home() {
       </section>
 
       {/* Why Choose */}
-      <section className="bg-snow py-20 sm:py-28">
-        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+      <section className="bg-snow py-14 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <FadeIn>
             <SectionHeading eyebrow={t.whyChoose.eyebrow} title={t.whyChoose.title} />
-            <ul className="mt-8 space-y-4">
+            <ul className="mt-6 space-y-3 sm:mt-8 sm:space-y-4">
               {t.whyChoose.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-steel">
+                <li key={item} className="flex items-start gap-3 text-sm text-steel sm:text-base">
                   <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-copper" />
                   <span>{item}</span>
                 </li>
@@ -144,13 +148,15 @@ export default function Home() {
             </ul>
           </FadeIn>
           <FadeIn delay={0.12}>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
               {[images.kitchen2, images.laundry, images.equipment, images.kitchen4].map((src, i) => (
                 <img
                   key={src}
                   src={src}
                   alt=""
-                  className={`aspect-square w-full rounded-2xl object-cover ${i % 2 === 1 ? 'mt-8' : ''}`}
+                  className={`aspect-square w-full rounded-xl object-cover sm:rounded-2xl ${
+                    i % 2 === 1 ? 'sm:mt-8' : ''
+                  }`}
                   loading="lazy"
                 />
               ))}
@@ -160,16 +166,18 @@ export default function Home() {
       </section>
 
       {/* Process */}
-      <section className="bg-white py-20 sm:py-28">
+      <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} center />
           </FadeIn>
-          <Stagger className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <Stagger className="mt-10 grid gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
             {t.process.steps.map((step) => (
               <StaggerItem key={step.step}>
                 <p className="font-display text-sm font-bold tracking-[0.2em] text-copper">{step.step}</p>
-                <h3 className="mt-3 font-display text-lg font-bold text-ink">{step.title}</h3>
+                <h3 className="mt-2 font-display text-base font-bold text-ink sm:mt-3 sm:text-lg">
+                  {step.title}
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-steel">{step.desc}</p>
               </StaggerItem>
             ))}
@@ -178,9 +186,9 @@ export default function Home() {
       </section>
 
       {/* Projects preview */}
-      <section className="bg-mist/50 py-20 sm:py-28">
+      <section className="bg-mist/50 py-14 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <FadeIn className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <FadeIn className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end sm:gap-6">
             <SectionHeading
               eyebrow={t.projects.eyebrow}
               title={t.projects.title}
@@ -188,16 +196,19 @@ export default function Home() {
             />
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-copper hover:text-copper-dark"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-copper hover:text-copper-dark"
             >
               {t.projects.viewAll}
               <ArrowRight size={16} />
             </Link>
           </FadeIn>
-          <Stagger className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {t.projects.items.slice(0, 6).map((p) => (
               <StaggerItem key={p.slug}>
-                <Link to={`/projects/${p.slug}`} className="group relative block overflow-hidden rounded-2xl">
+                <Link
+                  to={`/projects/${p.slug}`}
+                  className="group relative block overflow-hidden rounded-xl sm:rounded-2xl"
+                >
                   <img
                     src={p.image}
                     alt={p.title}
@@ -205,11 +216,13 @@ export default function Home() {
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <p className="text-xs font-medium uppercase tracking-wider text-copper-light">
+                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                    <p className="text-[10px] font-medium uppercase tracking-wider text-copper-light sm:text-xs">
                       {p.category}
                     </p>
-                    <h3 className="mt-1 font-display text-xl font-bold text-white">{p.title}</h3>
+                    <h3 className="mt-1 font-display text-lg font-bold text-white sm:text-xl">
+                      {p.title}
+                    </h3>
                   </div>
                 </Link>
               </StaggerItem>
@@ -219,14 +232,16 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden py-24">
+      <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
         <img src={images.heroAlt} alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-ink/80" />
         <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
           <FadeIn>
-            <h2 className="font-display text-3xl font-bold text-white sm:text-5xl">{t.cta.title}</h2>
-            <p className="mt-4 text-white/70">{t.cta.body}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <h2 className="font-display text-2xl font-bold text-white sm:text-3xl md:text-5xl">
+              {t.cta.title}
+            </h2>
+            <p className="mt-3 text-sm text-white/70 sm:mt-4 sm:text-base">{t.cta.body}</p>
+            <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 onClick={() => setModal(true)}

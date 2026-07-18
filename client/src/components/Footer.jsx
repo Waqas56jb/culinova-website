@@ -11,29 +11,29 @@ export default function Footer() {
   return (
     <footer className="border-t border-mist bg-white text-ink">
       <div className="border-b border-mist bg-snow">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-10 sm:gap-6 sm:px-6 sm:py-14 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-xl">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl md:text-4xl">
               {f.cta}
             </h2>
-            <p className="mt-3 text-steel">{f.ctaBody}</p>
+            <p className="mt-2 text-sm text-steel sm:mt-3 sm:text-base">{f.ctaBody}</p>
           </div>
           <Link
             to="/contact"
-            className="inline-flex rounded-lg bg-copper px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-copper-dark"
+            className="inline-flex w-full justify-center rounded-lg bg-copper px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-copper-dark sm:w-auto"
           >
             {t.cta.contact}
           </Link>
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-        <div>
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-4 lg:px-8">
+        <div className="sm:col-span-2 lg:col-span-1">
           <Link to="/">
             <img
               src="/culinova-logo.png"
               alt={t.brand}
-              className="h-12 w-auto object-contain"
+              className="h-10 w-auto max-w-[180px] object-contain sm:h-12"
             />
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-steel">{t.tagline}</p>
