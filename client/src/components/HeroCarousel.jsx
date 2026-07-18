@@ -113,7 +113,7 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Kitchen photo + dark wash behind the whole hero */}
+      {/* Kitchen photo + lighter dark wash so image stays visible */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <img
           src="/image.png"
@@ -121,9 +121,9 @@ export default function HeroCarousel({ welcome, brand, title, subtitle, cta, sec
           className="absolute inset-0 h-full w-full object-cover"
           decoding="async"
         />
-        <div className="absolute inset-0 bg-[#07090d]/82" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07090d]/95 via-[#07090d]/75 to-[#07090d]/55" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-transparent to-[#07090d]/50" />
+        <div className="absolute inset-0 bg-[#07090d]/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07090d]/70 via-[#07090d]/35 to-[#07090d]/25" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07090d]/55 via-transparent to-[#07090d]/30" />
       </div>
 
       <div className="relative z-10 grid min-h-[100svh] lg:h-full lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
