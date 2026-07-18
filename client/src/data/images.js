@@ -42,4 +42,5 @@ export const images = {
   projectNajran1: '/photo1.jpeg',
   projectNajran2: '/photo2.jpeg',
   projectNajran3: '/photo3.jpeg',
+  brands: Array.from({ length: 27 }, (_, i) => `/brands/brand${i + 1}.png?v=2`),
 }

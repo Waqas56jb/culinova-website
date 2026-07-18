@@ -1,7 +1,7 @@
 import { CheckCircle2 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { images } from '../data/images'
-import { FadeIn, Stagger, StaggerItem } from '../components/FadeIn'
+import { FadeIn, RevealImage, Stagger, StaggerItem } from '../components/FadeIn'
 import { SectionHeading } from '../components/SectionHeading'
 import { PageHero } from '../components/PageHero'
 
@@ -20,36 +20,38 @@ export default function About() {
 
       <section className="bg-snow py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-          <FadeIn>
+          <RevealImage className="rounded-xl sm:rounded-2xl">
             <img
               src={images.kitchen1}
               alt=""
               className="aspect-[4/3] w-full rounded-xl object-cover sm:rounded-2xl"
             />
-          </FadeIn>
+          </RevealImage>
           <FadeIn delay={0.1}>
             <p className="text-base leading-relaxed text-steel sm:text-lg">{a.body}</p>
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6">
+            <Stagger className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-6" delay={0.1}>
               {t.whoWeAre.stats.map((s) => (
-                <div key={s.label} className="rounded-xl bg-white p-4 sm:rounded-2xl sm:p-5">
-                  <p className="font-display text-2xl font-bold text-copper sm:text-3xl">{s.value}</p>
-                  <p className="mt-1 text-xs text-steel sm:text-sm">{s.label}</p>
-                </div>
+                <StaggerItem key={s.label}>
+                  <div className="rounded-xl bg-white p-4 sm:rounded-2xl sm:p-5">
+                    <p className="font-display text-2xl font-bold text-copper sm:text-3xl">{s.value}</p>
+                    <p className="mt-1 text-xs text-steel sm:text-sm">{s.label}</p>
+                  </div>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </FadeIn>
         </div>
       </section>
 
       <section className="bg-white py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:px-8">
-          <FadeIn>
+          <RevealImage className="mx-auto max-w-sm rounded-xl sm:max-w-md sm:rounded-2xl lg:mx-0">
             <img
               src={images.chef}
               alt={a.leadership.name}
-              className="mx-auto aspect-[3/4] w-full max-w-sm rounded-xl object-cover sm:max-w-md sm:rounded-2xl lg:mx-0"
+              className="aspect-[3/4] w-full rounded-xl object-cover sm:rounded-2xl"
             />
-          </FadeIn>
+          </RevealImage>
           <FadeIn delay={0.1}>
             <SectionHeading eyebrow={a.leadership.eyebrow} title={a.leadership.name} />
             <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-copper">

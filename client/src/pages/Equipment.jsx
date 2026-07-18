@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { images } from '../data/images'
 import { FadeIn, Stagger, StaggerItem } from '../components/FadeIn'
 import { PageHero } from '../components/PageHero'
+import BrandMarquee from '../components/BrandMarquee'
 
 export default function Equipment() {
   const { t } = useLanguage()
@@ -13,15 +14,24 @@ export default function Equipment() {
     <>
       <PageHero image={images.network} eyebrow={e.eyebrow} title={e.title} subtitle={e.subtitle} />
 
+      <BrandMarquee />
+
       <section className="bg-snow py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-          <FadeIn>
-            <div className="grid grid-cols-2 gap-3">
-              {[images.stainless, images.equipment, images.kitchen2, images.laundry].map((src) => (
-                <img key={src} src={src} alt="" className="aspect-square rounded-2xl object-cover" loading="lazy" />
-              ))}
-            </div>
-          </FadeIn>
+          <Stagger className="grid grid-cols-2 gap-3" stagger={0.1}>
+            {[images.stainless, images.equipment, images.kitchen2, images.laundry].map((src) => (
+              <StaggerItem key={src}>
+                <div className="overflow-hidden rounded-2xl">
+                  <img
+                    src={src}
+                    alt=""
+                    className="aspect-square w-full object-cover transition duration-700 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
           <FadeIn delay={0.1}>
             <p className="text-lg leading-relaxed text-steel">{e.subtitle}</p>
             <Stagger className="mt-8 space-y-3">

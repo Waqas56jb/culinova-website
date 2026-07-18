@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { navLinks } from '../data/content'
+import { FadeIn, Stagger, StaggerItem } from './FadeIn'
 
 export default function Footer() {
   const { t } = useLanguage()
@@ -11,7 +12,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-mist bg-white text-ink">
       <div className="border-b border-mist bg-snow">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-10 sm:gap-6 sm:px-6 sm:py-14 lg:flex-row lg:items-center lg:px-8">
+        <FadeIn className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-5 px-4 py-10 sm:gap-6 sm:px-6 sm:py-14 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl md:text-4xl">
               {f.cta}
@@ -24,11 +25,14 @@ export default function Footer() {
           >
             {t.cta.contact}
           </Link>
-        </div>
+        </FadeIn>
       </div>
 
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-4 lg:px-8">
-        <div className="sm:col-span-2 lg:col-span-1">
+      <Stagger
+        className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:gap-10 sm:px-6 sm:py-14 lg:grid-cols-4 lg:px-8"
+        stagger={0.1}
+      >
+        <StaggerItem className="sm:col-span-2 lg:col-span-1">
           <Link to="/">
             <img
               src="/culinova-logo.png"
@@ -57,9 +61,9 @@ export default function Footer() {
               {c.email}
             </a>
           </div>
-        </div>
+        </StaggerItem>
 
-        <div>
+        <StaggerItem>
           <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-copper">
             {f.quickLinks}
           </h3>
@@ -72,9 +76,9 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </StaggerItem>
 
-        <div>
+        <StaggerItem>
           <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-copper">
             {f.services}
           </h3>
@@ -90,9 +94,9 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </StaggerItem>
 
-        <div>
+        <StaggerItem>
           <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-copper">
             {f.follow}
           </h3>
@@ -107,8 +111,8 @@ export default function Footer() {
               </span>
             ))}
           </div>
-        </div>
-      </div>
+        </StaggerItem>
+      </Stagger>
 
       <div className="border-t border-mist bg-snow">
         <p className="mx-auto max-w-7xl px-4 py-5 text-center text-xs text-steel-light sm:px-6 lg:px-8">

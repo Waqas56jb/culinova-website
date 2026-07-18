@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { images } from '../data/images'
-import { FadeIn, Stagger, StaggerItem } from '../components/FadeIn'
+import { FadeIn, RevealImage, Stagger, StaggerItem } from '../components/FadeIn'
 import { SectionHeading } from '../components/SectionHeading'
 import { useState } from 'react'
 import AppointmentModal from '../components/AppointmentModal'
+import BrandMarquee from '../components/BrandMarquee'
 import HeroCarousel from '../components/HeroCarousel'
 
 export default function Home() {
@@ -24,11 +25,13 @@ export default function Home() {
         onCta={() => setModal(true)}
       />
 
+      <BrandMarquee />
+
       {/* Who We Are */}
       <section className="relative overflow-hidden bg-snow py-14 sm:py-20 lg:py-28">
         <div className="pointer-events-none absolute inset-0 bg-grid-subtle opacity-60" />
         <div className="relative mx-auto grid max-w-7xl gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
-          <FadeIn>
+          <RevealImage className="rounded-xl sm:rounded-2xl">
             <div className="relative overflow-hidden rounded-xl sm:rounded-2xl">
               <img
                 src={images.culinovaSite}
@@ -37,23 +40,27 @@ export default function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/40 to-transparent" />
             </div>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <SectionHeading eyebrow={t.whoWeAre.eyebrow} title={t.whoWeAre.title} />
-            <p className="mt-4 text-sm leading-relaxed text-steel sm:mt-6 sm:text-base lg:text-lg">
-              {t.whoWeAre.body}
-            </p>
-            <div className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-6">
+          </RevealImage>
+          <div>
+            <FadeIn>
+              <SectionHeading eyebrow={t.whoWeAre.eyebrow} title={t.whoWeAre.title} />
+            </FadeIn>
+            <FadeIn delay={0.12}>
+              <p className="mt-4 text-sm leading-relaxed text-steel sm:mt-6 sm:text-base lg:text-lg">
+                {t.whoWeAre.body}
+              </p>
+            </FadeIn>
+            <Stagger className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-6" delay={0.18}>
               {t.whoWeAre.stats.map((s) => (
-                <div key={s.label}>
+                <StaggerItem key={s.label}>
                   <p className="font-display text-2xl font-bold text-copper sm:text-3xl lg:text-4xl">
                     {s.value}
                   </p>
                   <p className="mt-1 text-xs text-steel sm:text-sm">{s.label}</p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
-          </FadeIn>
+            </Stagger>
+          </div>
         </div>
       </section>
 
@@ -68,7 +75,7 @@ export default function Home() {
               center
             />
           </FadeIn>
-          <Stagger className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+          <Stagger className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3" stagger={0.1}>
             {t.services.items.map((item) => (
               <StaggerItem key={item.slug}>
                 <Link
@@ -116,7 +123,7 @@ export default function Home() {
               center
             />
           </FadeIn>
-          <Stagger className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-3">
+          <Stagger className="mt-10 grid gap-8 sm:mt-14 md:grid-cols-3" stagger={0.14}>
             {t.principles.items.map((item, i) => (
               <StaggerItem key={item.title}>
                 <div className="border-t border-copper/50 pt-5 sm:pt-6">
@@ -133,32 +140,35 @@ export default function Home() {
       {/* Why Choose */}
       <section className="bg-snow py-14 sm:py-20 lg:py-28">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
-          <FadeIn>
-            <SectionHeading eyebrow={t.whyChoose.eyebrow} title={t.whyChoose.title} />
-            <ul className="mt-6 space-y-3 sm:mt-8 sm:space-y-4">
+          <div>
+            <FadeIn>
+              <SectionHeading eyebrow={t.whyChoose.eyebrow} title={t.whyChoose.title} />
+            </FadeIn>
+            <Stagger className="mt-6 space-y-3 sm:mt-8 sm:space-y-4" delay={0.1}>
               {t.whyChoose.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-steel sm:text-base">
-                  <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-copper" />
-                  <span>{item}</span>
-                </li>
+                <StaggerItem key={item}>
+                  <div className="flex items-start gap-3 text-sm text-steel sm:text-base">
+                    <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-copper" />
+                    <span>{item}</span>
+                  </div>
+                </StaggerItem>
               ))}
-            </ul>
-          </FadeIn>
-          <FadeIn delay={0.12}>
-            <div className="grid grid-cols-2 gap-2 sm:gap-3">
-              {[images.kitchen2, images.laundry, images.equipment, images.kitchen4].map((src, i) => (
-                <img
-                  key={src}
-                  src={src}
-                  alt=""
-                  className={`aspect-square w-full rounded-xl object-cover sm:rounded-2xl ${
-                    i % 2 === 1 ? 'sm:mt-8' : ''
-                  }`}
-                  loading="lazy"
-                />
-              ))}
-            </div>
-          </FadeIn>
+            </Stagger>
+          </div>
+          <Stagger className="grid grid-cols-2 gap-2 sm:gap-3" stagger={0.1}>
+            {[images.kitchen2, images.laundry, images.equipment, images.kitchen4].map((src, i) => (
+              <StaggerItem key={src} className={i % 2 === 1 ? 'sm:mt-8' : ''}>
+                <div className="overflow-hidden rounded-xl sm:rounded-2xl">
+                  <img
+                    src={src}
+                    alt=""
+                    className="aspect-square w-full object-cover transition duration-700 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 
@@ -168,7 +178,7 @@ export default function Home() {
           <FadeIn>
             <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} center />
           </FadeIn>
-          <Stagger className="mt-10 grid gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
+          <Stagger className="mt-10 grid gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4" stagger={0.12}>
             {t.process.steps.map((step) => (
               <StaggerItem key={step.step}>
                 <p className="font-display text-sm font-bold tracking-[0.2em] text-copper">{step.step}</p>
@@ -199,7 +209,7 @@ export default function Home() {
               <ArrowRight size={16} />
             </Link>
           </FadeIn>
-          <Stagger className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+          <Stagger className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3" stagger={0.1}>
             {t.projects.items.slice(0, 6).map((p) => (
               <StaggerItem key={p.slug}>
                 <Link
