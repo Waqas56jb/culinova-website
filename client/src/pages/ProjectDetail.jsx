@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, CheckCircle2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { FadeIn } from '../components/FadeIn'
 import { PageHero } from '../components/PageHero'
@@ -20,12 +20,18 @@ export default function ProjectDetail() {
     )
   }
 
+  const scopeLabel = item.logo
+    ? t.projects.contributionsLabel || t.projects.scopeLabel
+    : t.projects.scopeLabel
+
+  const gallery = item.gallery?.length ? item.gallery : null
+
   return (
     <>
       <PageHero image={item.image} eyebrow={item.category} title={item.title} subtitle={item.location} />
 
       <section className="bg-snow py-12 sm:py-16 lg:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <Link
               to="/projects"
@@ -35,45 +41,86 @@ export default function ProjectDetail() {
               {t.nav.projects}
             </Link>
 
-            <div className="overflow-hidden rounded-xl bg-white sm:rounded-2xl">
-              <img
-                src={item.image}
-                alt={item.title}
-                className="aspect-[16/10] w-full object-cover sm:aspect-[16/9]"
-              />
-            </div>
+            <div className="overflow-hidden rounded-2xl border border-mist bg-white shadow-sm">
+              <div className="grid lg:grid-cols-2">
+                <div className="relative flex flex-col justify-center bg-snow px-6 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-[0.07]"
+                    style={{
+                      backgroundImage: `url(${item.image})`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                    }}
+                  />
+                  <div className="relative">
+                    {item.logo && (
+                      <img
+                        src={item.logo}
+                        alt={`${item.title} logo`}
+                        className="mb-5 h-16 w-auto object-contain sm:h-20"
+                      />
+                    )}
+                    <h2 className="font-display text-3xl font-bold text-copper sm:text-4xl">{item.title}</h2>
+                    <p className="mt-2 text-sm font-semibold text-ink sm:text-base">{item.location}</p>
+                    <p className="mt-5 text-sm leading-relaxed text-steel sm:text-base">{item.desc}</p>
 
-            <div className="mt-8 sm:mt-10">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-copper">
-                {item.category}
-              </p>
-              <h2 className="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">{item.title}</h2>
-              <p className="mt-1 text-sm text-steel-light">{item.location}</p>
-              <p className="mt-5 text-base leading-relaxed text-steel sm:text-lg">{item.desc}</p>
-            </div>
+                    {item.scope?.length > 0 && (
+                      <div className="mt-8">
+                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-copper">
+                          {scopeLabel}
+                        </p>
+                        <ul className="mt-4 space-y-3">
+                          {item.scope.map((line) => (
+                            <li key={line} className="flex items-start gap-3 text-sm text-ink sm:text-[15px]">
+                              <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-copper text-white">
+                                <ArrowRight size={12} className={isRtl ? 'rotate-180' : ''} />
+                              </span>
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
 
-            {item.scope?.length > 0 && (
-              <div className="mt-10 rounded-xl border border-mist bg-white p-5 sm:mt-12 sm:rounded-2xl sm:p-8">
-                <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
-                  {t.projects.scopeLabel}
-                </h3>
-                <ul className="mt-5 space-y-3">
-                  {item.scope.map((line) => (
-                    <li key={line} className="flex items-start gap-3 text-sm text-steel sm:text-base">
-                      <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-copper" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
+                    {item.result && (
+                      <p className="mt-8 border-t border-mist pt-6 text-sm leading-relaxed text-steel sm:text-base">
+                        {item.result}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {gallery ? (
+                  <div className="grid gap-2 bg-mist/40 p-2 sm:gap-2.5 sm:p-2.5">
+                    <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
+                      <img
+                        src={gallery[0]}
+                        alt={`${item.title} 1`}
+                        className="aspect-[3/4] w-full rounded-lg object-cover sm:rounded-xl"
+                      />
+                      <img
+                        src={gallery[1]}
+                        alt={`${item.title} 2`}
+                        className="aspect-[3/4] w-full rounded-lg object-cover sm:rounded-xl"
+                      />
+                    </div>
+                    <img
+                      src={gallery[2] || gallery[0]}
+                      alt={`${item.title} 3`}
+                      className="aspect-[16/9] w-full rounded-lg object-cover sm:rounded-xl"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative min-h-[280px] sm:min-h-[360px] lg:min-h-full">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  </div>
+                )}
               </div>
-            )}
-
-            {item.result && (
-              <div className="mt-6 rounded-xl bg-ink p-5 text-white sm:mt-8 sm:rounded-2xl sm:p-8">
-                <h3 className="font-display text-lg font-bold sm:text-xl">{t.projects.resultLabel}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/70 sm:text-base">{item.result}</p>
-              </div>
-            )}
+            </div>
 
             <Link
               to="/contact"

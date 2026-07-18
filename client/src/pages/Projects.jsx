@@ -31,12 +31,20 @@ export default function Projects() {
                     />
                   </div>
                   <div className="p-6">
+                    {p.logo && (
+                      <img
+                        src={p.logo}
+                        alt=""
+                        className="mb-3 h-10 w-auto object-contain"
+                        loading="lazy"
+                      />
+                    )}
                     <p className="text-xs font-semibold uppercase tracking-wider text-copper">{p.category}</p>
                     <h2 className="mt-2 font-display text-xl font-bold text-ink group-hover:text-copper">
                       {p.title}
                     </h2>
                     <p className="mt-1 text-sm text-steel-light">{p.location}</p>
-                    <p className="mt-3 text-sm leading-relaxed text-steel">{p.desc}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-steel line-clamp-3">{p.desc}</p>
                   </div>
                 </Link>
               </StaggerItem>

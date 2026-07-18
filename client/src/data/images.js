@@ -37,4 +37,9 @@ export const images = {
   projectZuha: '/project1.png',
   projectWorthTharawat: '/project2.png',
   projectBaraya: '/project3.png',
+  projectRiyadhSchools: '/school.png',
+  projectRiyadhSchoolsLogo: '/school-logo.jpeg',
+  projectNajran1: '/photo1.jpeg',
+  projectNajran2: '/photo2.jpeg',
+  projectNajran3: '/photo3.jpeg',
 }
