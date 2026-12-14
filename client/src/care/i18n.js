@@ -81,6 +81,7 @@ export const copy = {
     emailLabel: 'Email',
     footer: 'CULINOVA CARE — Engineered for Reliability',
     floatingWhatsapp: 'Chat on WhatsApp',
+    mainSite: 'CULINOVA main website',
   },
   ar: {
     langSwitch: 'English',
@@ -150,5 +151,6 @@ export const copy = {
     emailLabel: 'البريد الإلكتروني',
     footer: 'كولينوفا كير — Engineered for Reliability',
     floatingWhatsapp: 'تواصل عبر واتساب',
+    mainSite: 'الموقع الرئيسي لكولينوفا',
   },
 }
