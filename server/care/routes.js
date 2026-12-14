@@ -1,6 +1,6 @@
 const crypto = require('crypto')
 const express = require('express')
-const { getTransporter, buildEmail, escapeHtml, textValue, phoneValue, emailValue } = require('../mail')
+const { getTransporter, mailConfigured, buildEmail, escapeHtml, textValue, phoneValue, emailValue } = require('../mail')
 const { storageMode, saveRegistration, markNotified, listRegistrations } = require('./store')
 const { whatsappConfigured, sendWhatsAppNotification, campaignSource } = require('./whatsapp')
 const { buildWorkbook, riyadhTime, withRiyadhTime } = require('./export')
@@ -137,7 +137,8 @@ router.get('/health', (_req, res) => {
     service: 'culinova-care',
     storage: storageMode(),
     exportEnabled: Boolean(process.env.CARE_ADMIN_KEY),
-    mailConfigured: Boolean(process.env.SMTP_PASS),
+    mailConfigured: mailConfigured(),
+    mailProvider: require('../m365').m365Configured() ? 'microsoft365' : 'smtp',
     whatsappConfigured: whatsappConfigured(),
   })
 })
