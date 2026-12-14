@@ -124,9 +124,9 @@ export default function BookingForm({ t, lang }) {
 
   return (
     <form id="book" className="care-card scroll-mt-4" onSubmit={onSubmit} noValidate data-care-form>
-      <div className="mb-3 flex items-baseline justify-between gap-3 sm:mb-4 sm:block">
+      <div className="mb-3 sm:mb-4">
         <h2 className="text-lg font-bold sm:text-2xl">{f.title}</h2>
-        <p className="text-xs text-neutral-500 sm:mt-0.5 sm:text-sm">{f.subtitle}</p>
+        <p className="mt-0.5 text-xs text-neutral-500 sm:text-sm">{f.subtitle}</p>
       </div>
 
       <div className="grid gap-2.5 sm:gap-3">
@@ -288,7 +288,7 @@ export default function BookingForm({ t, lang }) {
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
             {serverError}{' '}
             <a href={whatsappLink(lang)} target="_blank" rel="noopener" className="font-semibold underline">
-              WhatsApp
+              {t.whatsappWord}
             </a>
           </p>
         ) : null}

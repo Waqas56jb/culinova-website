@@ -1,10 +1,29 @@
 import { useEffect, useState } from 'react'
-import { CalendarCheck, ClipboardCheck, Package, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import {
+  Building2,
+  CalendarCheck,
+  ChefHat,
+  ClipboardCheck,
+  Cloud,
+  Coffee,
+  Croissant,
+  Hospital,
+  Hotel,
+  Package,
+  School,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  UtensilsCrossed,
+  WashingMachine,
+  Wrench,
+} from 'lucide-react'
 import BookingForm from './BookingForm'
 import { CARE_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from './i18n'
-import { CheckIcon, MailIcon, WhatsAppIcon } from './icons'
+import { CheckIcon, GlobeIcon, MailIcon, WhatsAppIcon } from './icons'
 
-const SERVICE_ICONS = [ShieldCheck, Sparkles, ClipboardCheck, Wrench, Package, CalendarCheck]
+const SERVICE_ICONS = [ClipboardCheck, ShieldCheck, Sparkles, Wrench, Truck, Package, Building2, CalendarCheck]
+const INDUSTRY_ICONS = [Hotel, Coffee, Hospital, ChefHat, WashingMachine, UtensilsCrossed, Croissant, Cloud, School]
 
 const LOGO_SRC = '/care/culinova-care-logo.jpg'
 
@@ -17,11 +36,11 @@ export default function CareLanding({ t, lang, onToggleLang }) {
       {/* Top bar */}
       <header className="border-b border-neutral-100">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6 sm:py-2.5">
-          <a href="/care" aria-label="CULINOVA CARE">
+          <a href={`/care?lang=${lang}`} aria-label={t.homeLabel}>
             {/* Approved logo — used exactly as supplied */}
             <img
               src={LOGO_SRC}
-              alt="CULINOVA CARE — Engineered for Reliability"
+              alt={t.logoAlt}
               width="1367"
               height="603"
               className="h-11 w-auto sm:h-14 md:h-[4.5rem]"
@@ -56,9 +75,8 @@ export default function CareLanding({ t, lang, onToggleLang }) {
         <div className="care-hero-bg pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl gap-4 px-4 pt-4 pb-10 sm:px-6 md:grid-cols-[1fr_minmax(0,440px)] md:items-center md:gap-12 md:pt-12 md:pb-16">
           <div>
-            <p className="hidden items-center gap-2 rounded-full border sm:inline-flex border-[#d9bf74] bg-[#fbf6e7] px-3 py-1 text-xs font-bold tracking-wide text-[#7a5c12]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#b8902b]" />
-              {t.eyebrow}
+            <p className="hidden text-xs font-bold tracking-[0.25em] text-[#a9801f] sm:block" dir="ltr">
+              {t.tagline}
             </p>
             <h1 className="text-[1.45rem] leading-snug sm:mt-3 sm:leading-tight font-extrabold text-balance sm:text-4xl lg:text-5xl">
               {t.title}
@@ -80,9 +98,10 @@ export default function CareLanding({ t, lang, onToggleLang }) {
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Campaign benefits */}
       <section className="bg-[#0b0b0b] text-white">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <p className="care-eyebrow text-[#e3c063]">{t.benefitsEyebrow}</p>
           <h2 className="care-h2 text-white">{t.benefitsTitle}</h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {t.benefits.map((b) => (
@@ -100,21 +119,37 @@ export default function CareLanding({ t, lang, onToggleLang }) {
         </div>
       </section>
 
-      {/* Services */}
+      {/* About us */}
       <section>
+        <div className="mx-auto grid max-w-6xl gap-6 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,320px)_1fr] md:gap-12 md:py-16">
+          <h2 className="care-h2">{t.aboutTitle}</h2>
+          <div className="space-y-4 text-[17px] leading-relaxed text-neutral-700">
+            {t.about.map((para, i) => (
+              <p key={i} className={i === 0 ? 'font-semibold text-black' : undefined}>
+                {para}
+              </p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our services */}
+      <section className="border-t border-neutral-100 bg-[#fcfbf7]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <h2 className="care-h2">{t.servicesTitle}</h2>
-          <p className="mt-2 text-neutral-600">{t.servicesIntro}</p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
-            {t.services.map((s, i) => {
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {t.services.map((item, i) => {
               const Icon = SERVICE_ICONS[i]
               return (
                 <li
-                  key={s}
-                  className="rounded-xl border border-neutral-200 bg-white p-4 transition hover:border-[#c9a23f] sm:p-5"
+                  key={item.title}
+                  className="rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-[#c9a23f]"
                 >
-                  <Icon className="h-6 w-6 text-[#a9801f]" strokeWidth={1.75} aria-hidden="true" />
-                  <p className="mt-3 text-[15px] leading-snug font-semibold sm:text-base">{s}</p>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-black text-[#e3c063]">
+                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-4 font-bold">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{item.desc}</p>
                 </li>
               )
             })}
@@ -122,41 +157,126 @@ export default function CareLanding({ t, lang, onToggleLang }) {
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="border-t border-neutral-100 bg-[#faf8f2]">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-12 text-center sm:px-6">
-          <h2 className="care-h2">{t.ctaTitle}</h2>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <a href="#book" className="care-btn-primary px-8">
-              {t.ctaBook}
-            </a>
-            <a href={wa} target="_blank" rel="noopener" className="care-btn-wa px-8">
-              <WhatsAppIcon className="h-5 w-5" />
-              {t.ctaWhatsapp}
-            </a>
-          </div>
+      {/* Industries */}
+      <section>
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <h2 className="care-h2">{t.industriesTitle}</h2>
+          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            {t.industries.map((name, i) => {
+              const Icon = INDUSTRY_ICONS[i]
+              return (
+                <li
+                  key={name}
+                  className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3.5 text-sm font-semibold sm:p-4 sm:text-[15px]"
+                >
+                  <Icon className="h-5 w-5 shrink-0 text-[#a9801f]" strokeWidth={1.75} aria-hidden="true" />
+                  {name}
+                </li>
+              )
+            })}
+          </ul>
         </div>
       </section>
 
-      {/* Contact / footer */}
-      <footer className="border-t border-neutral-200">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      {/* Why CULINOVA CARE */}
+      <section className="bg-[#0b0b0b] text-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <h2 className="care-h2 text-white">{t.whyTitle}</h2>
+          <ul className="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            {t.why.map((w) => (
+              <li key={w} className="flex items-start gap-3 text-[15px] leading-snug text-white/90">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ecd07a] to-[#a9801f] text-black">
+                  <CheckIcon className="h-3.5 w-3.5" />
+                </span>
+                {w}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Our approach */}
+      <section>
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <h2 className="care-h2">{t.approachTitle}</h2>
+          <p className="mt-5 text-xl font-extrabold text-[#a9801f] sm:text-2xl">{t.approachTagline}</p>
+          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {t.approach.map((step, i) => (
+              <li key={step} className="rounded-2xl border border-neutral-200 p-5">
+                <span className="text-2xl font-extrabold text-[#c9a23f]" dir="ltr">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="mt-2 font-bold leading-snug">{step}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Beyond maintenance */}
+      <section className="border-y border-[#ece2c4] bg-[#faf6ea]">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center sm:px-6 md:py-16">
+          <h2 className="care-h2">{t.beyondTitle}</h2>
+          <p className="mt-6 text-[17px] leading-relaxed text-neutral-700">{t.beyondBody}</p>
+          <p className="mt-6 text-lg font-extrabold sm:text-xl">{t.beyondStrong}</p>
+        </div>
+      </section>
+
+      {/* Contact us */}
+      <section>
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:items-center md:gap-12 md:py-16">
           <div>
-            <p className="font-semibold">{t.footer}</p>
-            <a href="/" className="mt-1 inline-block text-neutral-500 underline-offset-4 hover:text-[#a9801f] hover:underline">
-              {t.mainSite} ↗
-            </a>
+            <h2 className="care-h2">{t.contactTitle}</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-neutral-700">{t.contactBody}</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <a href="#book" className="care-btn-primary px-8">
+                {t.ctaBook}
+              </a>
+              <a href={wa} target="_blank" rel="noopener" className="care-btn-wa px-8">
+                <WhatsAppIcon className="h-5 w-5" />
+                {t.ctaWhatsapp}
+              </a>
+            </div>
           </div>
-          <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
-            <a href={wa} target="_blank" rel="noopener" className="inline-flex items-center gap-2 hover:text-[#a9801f]">
-              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-              <span dir="ltr">{WHATSAPP_DISPLAY}</span>
-            </a>
-            <a href={`mailto:${CARE_EMAIL}`} className="inline-flex items-center gap-2 hover:text-[#a9801f]">
-              <MailIcon className="h-4 w-4 text-[#a9801f]" />
-              <span dir="ltr">{CARE_EMAIL}</span>
-            </a>
-          </div>
+          <dl className="grid gap-3 rounded-2xl border border-neutral-200 p-5 text-[15px] sm:p-6">
+            <div className="flex items-center gap-3">
+              <WhatsAppIcon className="h-5 w-5 shrink-0 text-[#25D366]" />
+              <dt className="font-semibold">{t.whatsappLabel}:</dt>
+              <dd>
+                <a href={wa} target="_blank" rel="noopener" dir="ltr" className="hover:text-[#a9801f]">
+                  {WHATSAPP_DISPLAY}
+                </a>
+              </dd>
+            </div>
+            <div className="flex items-center gap-3">
+              <MailIcon className="h-5 w-5 shrink-0 text-[#a9801f]" />
+              <dt className="font-semibold">{t.emailLabel}:</dt>
+              <dd>
+                <a href={`mailto:${CARE_EMAIL}`} dir="ltr" className="hover:text-[#a9801f]">
+                  {CARE_EMAIL}
+                </a>
+              </dd>
+            </div>
+            <div className="flex items-center gap-3">
+              <GlobeIcon className="h-5 w-5 shrink-0 text-[#a9801f]" />
+              <dt className="font-semibold">{t.websiteLabel}:</dt>
+              <dd>
+                <a href={`/care?lang=${lang}`} dir="ltr" className="hover:text-[#a9801f]">
+                  www.culinova.sa/care
+                </a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-[#0b0b0b] text-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-8 text-center sm:px-6">
+          <p className="text-sm font-extrabold tracking-[0.18em] text-[#e3c063]">{t.footer}</p>
+          <a href="/" className="text-sm text-white/60 underline-offset-4 hover:text-white hover:underline">
+            {t.mainSite} ↗
+          </a>
         </div>
       </footer>
 
@@ -193,3 +313,4 @@ function useFloatingWhatsApp() {
   }, [])
   return show
 }
+
