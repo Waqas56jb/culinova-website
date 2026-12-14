@@ -116,7 +116,7 @@ export default function Header() {
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-white"
               >
                 <ShieldCheck size={16} className="text-[#e3c063]" />
-                {t.nav.careBadge} · {t.nav.care}
+                {t.nav.care}
               </a>
               <button
                 type="button"
