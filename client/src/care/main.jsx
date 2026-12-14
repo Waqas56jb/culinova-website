@@ -8,8 +8,8 @@ import { copy } from './i18n'
 const CareAdmin = lazy(() => import('./CareAdmin'))
 
 const TITLES = {
-  en: 'CULINOVA CARE | Book Your Free Equipment Inspection – Riyadh',
-  ar: 'كولينوفا كير | احجز زيارة تقييم فني مجانية لمعداتك – الرياض',
+  en: 'CULINOVA CARE | Kitchen & Laundry Equipment Services – Free Inspection in Riyadh',
+  ar: 'كولينوفا كير | خدمات معدات المطابخ والمغاسل التجارية – زيارة تقييم مجانية في الرياض',
 }
 
 // ?lang=en|ar  >  saved choice (shared with the main site)  >  Arabic

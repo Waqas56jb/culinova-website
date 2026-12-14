@@ -169,6 +169,15 @@
     }
   }
 
+  .care-eyebrow {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a9801f;
+  }
+
   .care-hero-bg {
     background:
       radial-gradient(60% 60% at 100% 0%, rgb(236 208 122 / 0.18), transparent 70%),

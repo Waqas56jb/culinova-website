@@ -1,10 +1,31 @@
 import { useEffect, useState } from 'react'
-import { CalendarCheck, ClipboardCheck, Package, ShieldCheck, Sparkles, Wrench } from 'lucide-react'
+import {
+  CalendarCheck,
+  ChefHat,
+  ClipboardCheck,
+  Cog,
+  CookingPot,
+  Coffee,
+  Factory,
+  Hospital,
+  Hotel,
+  Package,
+  RefreshCw,
+  School,
+  Shirt,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  WashingMachine,
+  Wrench,
+} from 'lucide-react'
 import BookingForm from './BookingForm'
 import { CARE_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from './i18n'
 import { CheckIcon, MailIcon, WhatsAppIcon } from './icons'
 
 const SERVICE_ICONS = [ShieldCheck, Sparkles, ClipboardCheck, Wrench, Package, CalendarCheck]
+const SOLUTION_ICONS = [Truck, RefreshCw, Cog, ChefHat, Factory, WashingMachine]
+const INDUSTRY_ICONS = [Hotel, Coffee, Hospital, School, CookingPot, Shirt]
 
 const LOGO_SRC = '/care/culinova-care-logo.jpg'
 
@@ -80,9 +101,10 @@ export default function CareLanding({ t, lang, onToggleLang }) {
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Campaign benefits */}
       <section className="bg-[#0b0b0b] text-white">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <p className="care-eyebrow text-[#e3c063]">{t.benefitsEyebrow}</p>
           <h2 className="care-h2 text-white">{t.benefitsTitle}</h2>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {t.benefits.map((b) => (
@@ -100,24 +122,119 @@ export default function CareLanding({ t, lang, onToggleLang }) {
         </div>
       </section>
 
-      {/* Services */}
+      {/* About the division */}
+      <section>
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:items-center md:gap-12 md:py-16">
+          <div>
+            <p className="care-eyebrow">{t.about.eyebrow}</p>
+            <h2 className="care-h2">{t.about.title}</h2>
+            <p className="mt-5 text-lg leading-relaxed font-semibold">{t.about.lead}</p>
+            <p className="mt-3 leading-relaxed text-neutral-600">{t.about.body}</p>
+          </div>
+          <dl className="grid grid-cols-2 gap-3">
+            {t.about.stats.map((s) => (
+              <div key={s.label} className="rounded-2xl border border-neutral-200 bg-[#faf8f2] p-5 text-center">
+                <dt className="sr-only">{s.label}</dt>
+                <dd>
+                  <span className="block text-3xl font-extrabold text-[#a9801f] sm:text-4xl" dir="ltr">
+                    {s.value}
+                  </span>
+                  <span className="mt-1 block text-sm font-medium text-neutral-600">{s.label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* CARE services */}
+      <section className="border-t border-neutral-100 bg-[#fcfbf7]">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <p className="care-eyebrow">{t.servicesEyebrow}</p>
+          <h2 className="care-h2">{t.servicesTitle}</h2>
+          <p className="mt-4 max-w-2xl text-neutral-600">{t.servicesIntro}</p>
+          <CardGrid items={t.services} icons={SERVICE_ICONS} />
+        </div>
+      </section>
+
+      {/* Comprehensive engineering solutions */}
       <section>
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-          <h2 className="care-h2">{t.servicesTitle}</h2>
-          <p className="mt-2 text-neutral-600">{t.servicesIntro}</p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
-            {t.services.map((s, i) => {
-              const Icon = SERVICE_ICONS[i]
-              return (
-                <li
-                  key={s}
-                  className="rounded-xl border border-neutral-200 bg-white p-4 transition hover:border-[#c9a23f] sm:p-5"
-                >
-                  <Icon className="h-6 w-6 text-[#a9801f]" strokeWidth={1.75} aria-hidden="true" />
-                  <p className="mt-3 text-[15px] leading-snug font-semibold sm:text-base">{s}</p>
+          <p className="care-eyebrow">{t.solutionsEyebrow}</p>
+          <h2 className="care-h2">{t.solutionsTitle}</h2>
+          <p className="mt-4 max-w-3xl text-neutral-600">{t.solutionsIntro}</p>
+          <CardGrid items={t.solutions} icons={SOLUTION_ICONS} dark />
+        </div>
+      </section>
+
+      {/* Equipment + industries */}
+      <section className="border-t border-neutral-100 bg-[#fcfbf7]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 md:gap-12 md:py-16">
+          <div>
+            <h2 className="care-h2">{t.equipmentTitle}</h2>
+            <p className="mt-4 text-neutral-600">{t.equipmentIntro}</p>
+            <ul className="mt-6 grid gap-2.5">
+              {t.equipment.map((e) => (
+                <li key={e} className="flex items-start gap-3 text-[15px] font-medium">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-black text-[#e3c063]">
+                    <CheckIcon className="h-3.5 w-3.5" />
+                  </span>
+                  {e}
                 </li>
-              )
-            })}
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="care-h2">{t.industriesTitle}</h2>
+            <p className="mt-4 text-neutral-600">{t.industriesIntro}</p>
+            <ul className="mt-6 grid grid-cols-2 gap-3">
+              {t.industries.map((name, i) => {
+                const Icon = INDUSTRY_ICONS[i]
+                return (
+                  <li key={name} className="flex items-center gap-3 rounded-xl border border-neutral-200 bg-white p-3.5 text-sm font-semibold">
+                    <Icon className="h-5 w-5 shrink-0 text-[#a9801f]" strokeWidth={1.75} aria-hidden="true" />
+                    {name}
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="mt-6 text-xs font-bold tracking-wider text-neutral-500 uppercase">{t.projectsLabel}</p>
+            <p className="mt-2 text-sm leading-relaxed text-neutral-700">{t.projects.join(' · ')}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section>
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <h2 className="care-h2">{t.howTitle}</h2>
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {t.how.map((step, i) => (
+              <li key={step.title} className="rounded-2xl border border-neutral-200 p-5">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-black text-sm font-bold text-[#e3c063]">
+                  {i + 1}
+                </span>
+                <p className="mt-4 font-bold">{step.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-neutral-600">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Why CULINOVA */}
+      <section className="bg-[#0b0b0b] text-white">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+          <h2 className="care-h2 text-white">{t.whyTitle}</h2>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {t.why.map((w) => (
+              <li key={w} className="flex items-start gap-3 text-[15px] leading-snug text-white/90">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ecd07a] to-[#a9801f] text-black">
+                  <CheckIcon className="h-3.5 w-3.5" />
+                </span>
+                {w}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -125,7 +242,10 @@ export default function CareLanding({ t, lang, onToggleLang }) {
       {/* Final CTA */}
       <section className="border-t border-neutral-100 bg-[#faf8f2]">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-12 text-center sm:px-6">
-          <h2 className="care-h2">{t.ctaTitle}</h2>
+          <div>
+            <h2 className="care-h2">{t.ctaTitle}</h2>
+            <p className="mt-4 text-neutral-600">{t.ctaBody}</p>
+          </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <a href="#book" className="care-btn-primary px-8">
               {t.ctaBook}
@@ -192,4 +312,30 @@ function useFloatingWhatsApp() {
     return () => io.disconnect()
   }, [])
   return show
+}
+
+function CardGrid({ items, icons, dark = false }) {
+  return (
+    <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item, i) => {
+        const Icon = icons[i]
+        return (
+          <li
+            key={item.title}
+            className="rounded-2xl border border-neutral-200 bg-white p-5 transition hover:border-[#c9a23f]"
+          >
+            <span
+              className={`grid h-11 w-11 place-items-center rounded-xl ${
+                dark ? 'bg-black text-[#e3c063]' : 'bg-[#f7f0dc] text-[#a9801f]'
+              }`}
+            >
+              <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <p className="mt-4 font-bold">{item.title}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-neutral-600">{item.desc}</p>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
