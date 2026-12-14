@@ -294,4 +294,4 @@ async function sendLeadEmail(payload) {
   return { messageId: info.messageId, type }
 }
 
-module.exports = { sendLeadEmail, getTransporter }
+module.exports = { sendLeadEmail, getTransporter, buildEmail, escapeHtml, textValue, phoneValue, emailValue }

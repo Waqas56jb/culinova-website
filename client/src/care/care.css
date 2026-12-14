@@ -1,0 +1,177 @@
+/* Only scan the CARE files so this page ships a small stylesheet. */
+@import 'tailwindcss' source(none);
+@source './';
+
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #0b0b0b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: #f1dea0;
+  }
+}
+
+@layer components {
+  .care-card {
+    position: relative;
+    border-radius: 1.25rem;
+    border: 1px solid #ece6d6;
+    background: #fff;
+    padding: 1rem 1rem 1.25rem;
+    box-shadow:
+      0 1px 0 #d6b45a inset,
+      0 20px 50px -20px rgb(0 0 0 / 0.22);
+  }
+  @media (min-width: 640px) {
+    .care-card {
+      padding: 1.75rem;
+    }
+  }
+  .care-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 1.25rem;
+    top: -1px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #a9801f, #ecd07a, #a9801f);
+  }
+
+  .care-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #262626;
+  }
+
+  .care-input {
+    display: block;
+    width: 100%;
+    height: 2.875rem;
+    border-radius: 0.75rem;
+    border: 1px solid #d4d4d4;
+    background: #fff;
+    padding-inline: 0.875rem;
+    font-size: 16px; /* prevents iOS zoom on focus */
+    color: #0b0b0b;
+    outline: none;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .care-input::placeholder {
+    color: #a3a3a3;
+  }
+  .care-input:focus {
+    border-color: #b8902b;
+    box-shadow: 0 0 0 3px rgb(201 162 63 / 0.25);
+  }
+  .care-input[aria-invalid='true'] {
+    border-color: #dc2626;
+  }
+
+  .care-select {
+    appearance: none;
+    padding-inline-end: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23737373' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 1rem;
+    background-position: right 0.75rem center;
+  }
+  [dir='rtl'] .care-select {
+    background-position: left 0.75rem center;
+  }
+
+  .care-error {
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    color: #dc2626;
+  }
+
+  .care-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    border-radius: 0.875rem;
+    background: linear-gradient(135deg, #f0d47c 0%, #c9a23f 45%, #a9801f 100%);
+    color: #0b0b0b;
+    font-weight: 800;
+    font-size: 1.0625rem;
+    box-shadow: 0 10px 24px -10px rgb(169 128 31 / 0.8);
+    transition:
+      transform 0.15s,
+      filter 0.15s;
+    cursor: pointer;
+  }
+  .care-btn-primary:hover {
+    filter: brightness(1.05);
+  }
+  .care-btn-primary:active {
+    transform: translateY(1px);
+  }
+  .care-btn-primary:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  .care-btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    border-radius: 0.875rem;
+    background: #25d366;
+    color: #fff;
+    font-weight: 700;
+    transition: background 0.15s;
+  }
+  .care-btn-wa:hover {
+    background: #1ebe5b;
+  }
+
+  .care-h2 {
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .care-h2::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-top: 0.75rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #a9801f, #ecd07a);
+  }
+  .text-center .care-h2::after,
+  .text-center.care-h2::after {
+    margin-inline: auto;
+  }
+  @media (min-width: 640px) {
+    .care-h2 {
+      font-size: 2rem;
+    }
+  }
+
+  .care-hero-bg {
+    background:
+      radial-gradient(60% 60% at 100% 0%, rgb(236 208 122 / 0.18), transparent 70%),
+      linear-gradient(to bottom, #fff, #fcfaf4);
+  }
+}

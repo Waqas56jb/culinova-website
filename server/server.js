@@ -4,6 +4,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') })
 const express = require('express')
 const cors = require('cors')
 const { sendLeadEmail } = require('./mail')
+const { router: careRouter } = require('./care/routes')
 
 const app = express()
 const PORT = Number(process.env.PORT || 8787)
@@ -12,7 +13,7 @@ app.use(
   cors({
     origin: true,
     methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type'],
+    allowedHeaders: ['Content-Type', 'X-Admin-Key'],
   }),
 )
 app.use(express.json({ limit: '4mb' }))
@@ -24,6 +25,8 @@ app.get('/', (_req, res) => {
     endpoints: {
       health: 'GET /api/health',
       sendMail: 'POST /api/send-mail',
+      careRegister: 'POST /api/care/register',
+      careHealth: 'GET /api/care/health',
     },
   })
 })
@@ -31,6 +34,8 @@ app.get('/', (_req, res) => {
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'culinova-mail' })
 })
+
+app.use('/api/care', careRouter)
 
 app.post('/api/send-mail', async (req, res) => {
   try {

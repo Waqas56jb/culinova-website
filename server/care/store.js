@@ -1,0 +1,168 @@
+// Storage for CULINOVA CARE registrations.
+//
+// - DATABASE_URL set  -> PostgreSQL (e.g. Neon / Vercel Postgres / Supabase).
+//   Required on Vercel, whose filesystem is not persistent.
+// - otherwise         -> JSON-lines file (local dev or a normal VPS / Node host).
+const fs = require('fs')
+const path = require('path')
+
+const COLUMNS = [
+  'business_name',
+  'mobile',
+  'email',
+  'business_type',
+  'city',
+  'district',
+  'lang',
+  'consent',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'referrer',
+  'landing_url',
+  'user_agent',
+]
+
+function storageMode() {
+  if (process.env.DATABASE_URL) return 'postgres'
+  // Vercel functions cannot keep files between requests.
+  if (process.env.VERCEL) return 'none'
+  return 'file'
+}
+
+/* ---------------- PostgreSQL ---------------- */
+
+let pool = null
+let schemaReady = null
+
+function getPool() {
+  if (!pool) {
+    const { Pool } = require('pg')
+    const url = process.env.DATABASE_URL
+    const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url)
+    pool = new Pool({
+      connectionString: url,
+      max: 1,
+      ssl: local || /sslmode=disable/.test(url) ? false : { rejectUnauthorized: false },
+    })
+  }
+  return pool
+}
+
+function ensureSchema() {
+  if (!schemaReady) {
+    schemaReady = getPool()
+      .query(
+        `CREATE TABLE IF NOT EXISTS care_registrations (
+          id BIGSERIAL PRIMARY KEY,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+          business_name TEXT,
+          mobile TEXT NOT NULL,
+          email TEXT NOT NULL,
+          business_type TEXT,
+          city TEXT,
+          district TEXT,
+          lang TEXT,
+          consent BOOLEAN NOT NULL DEFAULT false,
+          utm_source TEXT,
+          utm_medium TEXT,
+          utm_campaign TEXT,
+          utm_term TEXT,
+          utm_content TEXT,
+          referrer TEXT,
+          landing_url TEXT,
+          user_agent TEXT,
+          email_sent BOOLEAN NOT NULL DEFAULT false
+        )`,
+      )
+      .catch((err) => {
+        schemaReady = null
+        throw err
+      })
+  }
+  return schemaReady
+}
+
+/* ---------------- File ---------------- */
+
+function dataFile() {
+  return process.env.CARE_DATA_FILE || path.join(__dirname, '..', 'data', 'care-registrations.jsonl')
+}
+
+function readFileRows() {
+  const file = dataFile()
+  if (!fs.existsSync(file)) return []
+  return fs
+    .readFileSync(file, 'utf8')
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => JSON.parse(line))
+}
+
+/* ---------------- Public API ---------------- */
+
+async function saveRegistration(record) {
+  const mode = storageMode()
+
+  if (mode === 'postgres') {
+    await ensureSchema()
+    const values = COLUMNS.map((c) => record[c] ?? null)
+    const placeholders = COLUMNS.map((_, i) => `$${i + 1}`).join(', ')
+    const { rows } = await getPool().query(
+      `INSERT INTO care_registrations (${COLUMNS.join(', ')}) VALUES (${placeholders})
+       RETURNING id, created_at`,
+      values,
+    )
+    return { id: String(rows[0].id), created_at: new Date(rows[0].created_at).toISOString() }
+  }
+
+  if (mode === 'file') {
+    const file = dataFile()
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    const rows = readFileRows()
+    const id = String(rows.reduce((max, r) => Math.max(max, Number(r.id) || 0), 0) + 1)
+    const created_at = new Date().toISOString()
+    const row = { id, created_at, ...pick(record), email_sent: false }
+    fs.appendFileSync(file, `${JSON.stringify(row)}\n`, 'utf8')
+    return { id, created_at }
+  }
+
+  throw new Error('No persistent storage configured (set DATABASE_URL)')
+}
+
+async function markEmailSent(id) {
+  const mode = storageMode()
+  if (mode === 'postgres') {
+    await getPool().query('UPDATE care_registrations SET email_sent = true WHERE id = $1', [id])
+  } else if (mode === 'file') {
+    const rows = readFileRows().map((r) => (r.id === id ? { ...r, email_sent: true } : r))
+    fs.writeFileSync(dataFile(), rows.map((r) => JSON.stringify(r)).join('\n') + '\n', 'utf8')
+  }
+}
+
+async function listRegistrations() {
+  const mode = storageMode()
+  if (mode === 'postgres') {
+    await ensureSchema()
+    const { rows } = await getPool().query('SELECT * FROM care_registrations ORDER BY id DESC')
+    return rows.map((r) => ({
+      ...r,
+      id: String(r.id),
+      created_at: new Date(r.created_at).toISOString(),
+    }))
+  }
+  if (mode === 'file') {
+    return readFileRows().reverse()
+  }
+  return []
+}
+
+function pick(record) {
+  const out = {}
+  for (const c of COLUMNS) out[c] = record[c] ?? null
+  return out
+}
+
+module.exports = { storageMode, saveRegistration, markEmailSent, listRegistrations }
