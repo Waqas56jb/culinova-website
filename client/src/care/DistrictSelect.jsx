@@ -140,10 +140,7 @@ export default function DistrictSelect({ districts, lang, value, onChange, label
                   <span className="text-neutral-500">{noMatch} </span>“{d.en}”
                 </span>
               ) : (
-                <>
-                  <span>{d[lang]}</span>
-                  <span className="text-xs text-neutral-400">{lang === 'ar' ? d.en : d.ar}</span>
-                </>
+                <span>{d[lang]}</span>
               )}
             </li>
           ))}

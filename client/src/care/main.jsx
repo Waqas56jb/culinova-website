@@ -7,17 +7,19 @@ import { copy } from './i18n'
 
 const CareAdmin = lazy(() => import('./CareAdmin'))
 
+const LANG_KEY = 'culinova-care-lang'
+
 const TITLES = {
-  en: 'CULINOVA CARE | Kitchen & Laundry Equipment Services – Free Inspection in Riyadh',
-  ar: 'كولينوفا كير | خدمات معدات المطابخ والمغاسل التجارية – زيارة تقييم مجانية في الرياض',
+  en: 'CULINOVA CARE | Reliable Equipment. Continuous Operations.',
+  ar: 'كولينوفا كير | كفاءة معداتك، استمرارية أعمالك',
 }
 
-// ?lang=en|ar  >  saved choice (shared with the main site)  >  Arabic
+// ?lang=en|ar  >  the visitor's own choice on this page  >  Arabic (default)
 function initialLang() {
   const param = new URLSearchParams(window.location.search).get('lang')
   if (param === 'ar' || param === 'en') return param
   try {
-    const stored = localStorage.getItem('culinova-lang')
+    const stored = localStorage.getItem(LANG_KEY)
     if (stored === 'ar' || stored === 'en') return stored
   } catch {
     /* ignore */
@@ -33,7 +35,7 @@ function CareApp() {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
     document.title = TITLES[lang]
     try {
-      localStorage.setItem('culinova-lang', lang)
+      localStorage.setItem(LANG_KEY, lang)
     } catch {
       /* ignore */
     }
