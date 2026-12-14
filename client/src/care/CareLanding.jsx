@@ -141,7 +141,12 @@ export default function CareLanding({ t, lang, onToggleLang }) {
       {/* Contact / footer */}
       <footer className="border-t border-neutral-200">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="font-semibold">{t.footer}</p>
+          <div>
+            <p className="font-semibold">{t.footer}</p>
+            <a href="/" className="mt-1 inline-block text-neutral-500 underline-offset-4 hover:text-[#a9801f] hover:underline">
+              {t.mainSite} ↗
+            </a>
+          </div>
           <div className="flex flex-col gap-2 sm:flex-row sm:gap-6">
             <a href={wa} target="_blank" rel="noopener" className="inline-flex items-center gap-2 hover:text-[#a9801f]">
               <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />

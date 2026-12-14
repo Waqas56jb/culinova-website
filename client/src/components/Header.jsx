@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, X, Globe } from 'lucide-react'
+import { Menu, X, Globe, ShieldCheck } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { navLinks } from '../data/content'
 import AppointmentModal from './AppointmentModal'
@@ -46,7 +46,7 @@ export default function Header() {
                 to={link.path}
                 end={link.path === '/'}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  `whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition xl:px-3 ${
                     isActive ? 'text-copper' : 'text-steel hover:text-ink'
                   }`
                 }
@@ -67,10 +67,18 @@ export default function Header() {
               {lang === 'en' ? 'عربي' : 'EN'}
             </button>
 
+            <a
+              href={`/care?lang=${lang}`}
+              className="group inline-flex items-center gap-1.5 rounded-lg bg-ink px-3 py-2 text-xs font-semibold text-white ring-1 ring-[#c9a23f]/60 transition hover:bg-black sm:px-3.5 sm:py-2.5 sm:text-sm"
+            >
+              <ShieldCheck size={16} className="shrink-0 text-[#e3c063]" />
+              <span className="whitespace-nowrap">{t.nav.care}</span>
+            </a>
+
             <button
               type="button"
               onClick={() => setModal(true)}
-              className="hidden rounded-lg bg-copper px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-copper-dark sm:inline-flex"
+              className="hidden whitespace-nowrap rounded-lg bg-copper px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-copper-dark sm:inline-flex lg:hidden xl:inline-flex"
             >
               {t.nav.appointment}
             </button>
@@ -103,13 +111,20 @@ export default function Header() {
                   {t.nav[link.key]}
                 </NavLink>
               ))}
+              <a
+                href={`/care?lang=${lang}`}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-3 text-sm font-semibold text-white"
+              >
+                <ShieldCheck size={16} className="text-[#e3c063]" />
+                {t.nav.careBadge} · {t.nav.care}
+              </a>
               <button
                 type="button"
                 onClick={() => {
                   setOpen(false)
                   setModal(true)
                 }}
-                className="mt-2 rounded-lg bg-copper px-4 py-3 text-sm font-semibold text-white"
+                className="rounded-lg bg-copper px-4 py-3 text-sm font-semibold text-white"
               >
                 {t.nav.appointment}
               </button>

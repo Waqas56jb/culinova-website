@@ -23,6 +23,8 @@ export const content = {
       blog: 'Blog',
       contact: 'Contact Us',
       appointment: 'Make an Appointment',
+      care: 'Free Inspection',
+      careBadge: 'CULINOVA CARE',
     },
     hero: {
       welcome: 'Welcome to CULINOVA',
@@ -416,6 +418,8 @@ export const content = {
       blog: 'المدونة',
       contact: 'تواصل معنا',
       appointment: 'احجز موعداً',
+      care: 'فحص مجاني',
+      careBadge: 'كولينوفا كير',
     },
     hero: {
       welcome: 'مرحباً بكم في كولينوفا',
