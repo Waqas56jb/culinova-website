@@ -2,23 +2,31 @@ export const WHATSAPP_NUMBER = '966511028280'
 export const WHATSAPP_DISPLAY = '+966 51 102 8280'
 export const CARE_EMAIL = 'care@culinova.sa'
 
-export function whatsappLink(lang) {
-  const text =
-    lang === 'ar'
-      ? 'مرحباً، أرغب في حجز زيارة تقييم فني مجانية من كولينوفا كير.'
-      : "Hello, I'd like to book a free technical inspection with CULINOVA CARE."
+const WHATSAPP_TEXT = {
+  general: {
+    en: "Hello, I'd like to know more about CULINOVA CARE services.",
+    ar: 'مرحباً، أود الاستفسار عن خدمات كولينوفا كير.',
+  },
+  booking: {
+    en: "Hello, I'd like to book a free technical inspection with CULINOVA CARE.",
+    ar: 'مرحباً، أرغب في حجز زيارة تقييم فني مجانية من كولينوفا كير.',
+  },
+}
+
+export function whatsappLink(lang, topic = 'general') {
+  const text = WHATSAPP_TEXT[topic][lang]
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
 
 export const copy = {
   en: {
     langSwitch: 'العربية',
-    tagline: 'ENGINEERED FOR RELIABILITY',
     title: 'Reliable Equipment. Continuous Operations.',
     description:
       'Integrated engineering solutions for the maintenance, upgrading, and supply of commercial kitchen and industrial laundry equipment.',
-    quickPoints: ['Free inspection visit', 'Riyadh', 'All equipment brands', 'No obligation'],
     form: {
+      campaign: 'Current campaign',
+      includes: ['Equipment condition report', 'Professional recommendations'],
       title: 'Book Your Free Equipment Inspection',
       subtitle: 'Available in Riyadh for all equipment brands, with no obligation to subscribe.',
       businessName: 'Business Name',
@@ -54,23 +62,13 @@ export const copy = {
       whatsapp: 'Chat with us on WhatsApp',
       another: 'Submit another request',
     },
-    benefitsEyebrow: 'Current campaign',
-    benefitsTitle: 'Free Equipment Inspection',
-    benefits: [
-      'Free technical inspection',
-      'Equipment condition report',
-      'Professional recommendations',
-      'All equipment brands',
-      'No obligation to subscribe',
-      'Riyadh City only',
-    ],
     aboutTitle: 'About Us',
     about: [
       'CULINOVA CARE is the specialized technical service division of CULINOVA, delivering integrated engineering solutions throughout the operational lifecycle of commercial kitchens and industrial laundries.',
       "We combine engineering expertise with professional field services to enhance equipment reliability, optimize operational efficiency, reduce downtime, and protect our clients' investments.",
-      'Our services extend beyond maintenance and repairs to include equipment supply, replacement, and facility upgrades aligned with operational requirements and business expansion plans.',
     ],
     servicesTitle: 'Our Services',
+    servicesAll: 'View all services',
     services: [
       { title: 'Technical Inspection & Assessment', desc: 'Professional assessment of equipment condition, operational performance, maintenance requirements, and engineering recommendations.' },
       { title: 'Preventive Maintenance', desc: 'Structured maintenance programs designed to enhance equipment reliability, minimize unexpected breakdowns, and extend equipment lifespan.' },
@@ -127,17 +125,20 @@ export const copy = {
     footer: 'CULINOVA — RE-ENGINEERING PERFORMANCE',
     floatingWhatsapp: 'Chat on WhatsApp',
     whatsappWord: 'WhatsApp',
+    brand: 'CULINOVA CARE',
+    navLabel: 'Page sections',
+    aboutImageAlt: 'Industrial washing machines in a commercial laundry',
     logoAlt: 'CULINOVA CARE — Engineered for Reliability',
     homeLabel: 'CULINOVA CARE home',
     mainSite: 'CULINOVA main website',
   },
   ar: {
     langSwitch: 'English',
-    tagline: 'ENGINEERED FOR RELIABILITY',
     title: 'كفاءة معداتك، استمرارية أعمالك',
     description: 'حلول هندسية متكاملة لصيانة وتطوير وتوريد معدات المطابخ التجارية والمغاسل الصناعية.',
-    quickPoints: ['زيارة تقييم مجانية', 'داخل مدينة الرياض', 'جميع العلامات التجارية', 'دون إلزام بالتعاقد'],
     form: {
+      campaign: 'الحملة الحالية',
+      includes: ['تقرير عن حالة المعدات', 'توصيات فنية متخصصة'],
       title: 'احجز زيارة تقييم فني مجانية',
       subtitle: 'داخل مدينة الرياض، لجميع العلامات التجارية، دون إلزام بالتعاقد.',
       businessName: 'اسم المنشأة',
@@ -172,23 +173,13 @@ export const copy = {
       whatsapp: 'تواصل معنا عبر واتساب',
       another: 'إرسال طلب آخر',
     },
-    benefitsEyebrow: 'الحملة الحالية',
-    benefitsTitle: 'زيارة تقييم فني مجانية',
-    benefits: [
-      'زيارة تقييم فني مجانية',
-      'تقرير عن حالة المعدات',
-      'توصيات فنية متخصصة',
-      'جميع العلامات التجارية',
-      'دون إلزام بالتعاقد',
-      'داخل مدينة الرياض فقط',
-    ],
     aboutTitle: 'من نحن',
     about: [
       'كولينوفا كير هو القسم الفني المتخصص في شركة كولينوفا، ويقدم حلولاً هندسية متكاملة للمطابخ التجارية والمغاسل الصناعية طوال دورة حياتها التشغيلية.',
       'نجمع بين الخبرة الهندسية والخدمات الفنية الميدانية لتعزيز موثوقية المعدات، وتحسين كفاءة التشغيل، والحد من الأعطال، والمحافظة على استثمارات عملائنا.',
-      'لا تقتصر خدماتنا على الصيانة والإصلاح، بل تمتد إلى توريد المعدات واستبدالها وتطوير المنشآت القائمة بما يتوافق مع متطلبات التشغيل وخطط التوسع.',
     ],
     servicesTitle: 'خدماتنا',
+    servicesAll: 'عرض جميع الخدمات',
     services: [
       { title: 'الفحص والتقييم الفني', desc: 'تقييم الحالة الفنية والأداء التشغيلي للمعدات، وتحديد متطلبات الصيانة والتطوير، وتقديم التوصيات الهندسية المناسبة.' },
       { title: 'الصيانة الوقائية', desc: 'برامج صيانة دورية متخصصة تهدف إلى تعزيز موثوقية المعدات، والحد من الأعطال المفاجئة، وإطالة عمرها التشغيلي.' },
@@ -245,6 +236,9 @@ export const copy = {
     footer: 'كولينوفا — نعيد هندسة الأداء',
     floatingWhatsapp: 'تواصل عبر واتساب',
     whatsappWord: 'واتساب',
+    brand: 'كولينوفا كير',
+    navLabel: 'أقسام الصفحة',
+    aboutImageAlt: 'غسالات صناعية في مغسلة تجارية',
     logoAlt: 'شعار كولينوفا كير',
     homeLabel: 'الصفحة الرئيسية لكولينوفا كير',
     mainSite: 'الموقع الرئيسي لكولينوفا',
