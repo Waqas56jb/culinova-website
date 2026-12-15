@@ -1,7 +1,8 @@
 const crypto = require('crypto')
 const express = require('express')
-const { getTransporter, buildEmail, escapeHtml, textValue, phoneValue, emailValue } = require('../mail')
-const { storageMode, saveRegistration, markEmailSent, listRegistrations } = require('./store')
+const { getTransporter, mailConfigured, buildEmail, escapeHtml, textValue, phoneValue, emailValue } = require('../mail')
+const { storageMode, saveRegistration, markNotified, listRegistrations } = require('./store')
+const { whatsappConfigured, sendWhatsAppNotification, campaignSource } = require('./whatsapp')
 const { buildWorkbook, riyadhTime, withRiyadhTime } = require('./export')
 
 const router = express.Router()
@@ -98,6 +99,7 @@ async function sendNotification(record, saved) {
     ['Business type', textValue(record.business_type)],
     ['City', textValue(record.city)],
     ['District', textValue(record.district)],
+    ['Campaign source', textValue(campaignSource(record))],
     ['Campaign (UTM)', textValue(utm)],
     ['Page language', record.lang === 'ar' ? 'Arabic' : 'English'],
     ['Registration ID', saved.id ? `#${escapeHtml(saved.id)}` : 'Not saved — see server logs'],
@@ -135,7 +137,9 @@ router.get('/health', (_req, res) => {
     service: 'culinova-care',
     storage: storageMode(),
     exportEnabled: Boolean(process.env.CARE_ADMIN_KEY),
-    mailConfigured: Boolean(process.env.SMTP_PASS),
+    mailConfigured: mailConfigured(),
+    mailProvider: require('../m365').m365Configured() ? 'microsoft365' : 'smtp',
+    whatsappConfigured: whatsappConfigured(),
   })
 })
 
@@ -151,8 +155,8 @@ router.post('/register', async (req, res) => {
   }
   record.user_agent = clean(req.get('user-agent'), 400)
 
-  // Save first, then email. The request succeeds if at least one of them worked,
-  // so a lead is never lost because of a single failure.
+  // Save first, then notify (email + WhatsApp in parallel). Notification failures never
+  // undo the save, and the request succeeds if the lead was recorded anywhere.
   let saved = null
   try {
     saved = await saveRegistration(record)
@@ -160,16 +164,25 @@ router.post('/register', async (req, res) => {
     console.error('[care] save failed', err)
   }
 
-  let emailed = false
-  try {
-    await sendNotification(record, saved || { id: null, created_at: new Date().toISOString() })
-    emailed = true
-    if (saved) await markEmailSent(saved.id).catch((err) => console.error('[care] mark sent failed', err))
-  } catch (err) {
-    console.error('[care] email failed', err)
+  const meta = saved || { id: null, created_at: new Date().toISOString() }
+  const [mail, wa] = await Promise.allSettled([
+    sendNotification(record, meta),
+    whatsappConfigured()
+      ? sendWhatsAppNotification(record, meta, riyadhTime(meta.created_at))
+      : Promise.reject(new Error('not configured')),
+  ])
+  const emailed = mail.status === 'fulfilled'
+  const whatsapped = wa.status === 'fulfilled'
+  if (!emailed) console.error('[care] email failed', mail.reason)
+  if (!whatsapped && whatsappConfigured()) console.error('[care] whatsapp failed', wa.reason?.message || wa.reason)
+
+  if (saved && (emailed || whatsapped)) {
+    await markNotified(saved.id, { email: emailed, whatsapp: whatsapped }).catch((err) =>
+      console.error('[care] mark notified failed', err),
+    )
   }
 
-  if (!saved && !emailed) {
+  if (!saved && !emailed && !whatsapped) {
     console.error('[care] LEAD NOT RECORDED', JSON.stringify(record))
     return res.status(500).json({ ok: false, error: 'server' })
   }

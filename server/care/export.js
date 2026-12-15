@@ -11,7 +11,8 @@ const HEADERS = [
   ['district', 'District', 28],
   ['lang', 'Page language', 10],
   ['consent', 'Consent to contact', 12],
-  ['email_sent', 'Notification sent', 12],
+  ['email_sent', 'Email sent', 10],
+  ['whatsapp_sent', 'WhatsApp sent', 12],
   ['utm_source', 'UTM source', 16],
   ['utm_medium', 'UTM medium', 16],
   ['utm_campaign', 'UTM campaign', 20],
@@ -46,6 +47,7 @@ async function buildWorkbook(rows) {
       ...r,
       consent: r.consent ? 'Yes' : 'No',
       email_sent: r.email_sent ? 'Yes' : 'No',
+      whatsapp_sent: r.whatsapp_sent ? 'Yes' : 'No',
     })
   }
   ws.autoFilter = { from: 'A1', to: { row: 1, column: HEADERS.length } }

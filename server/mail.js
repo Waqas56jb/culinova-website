@@ -1,7 +1,15 @@
 const nodemailer = require('nodemailer')
 const path = require('path')
+const { m365Configured, graphTransport } = require('./m365')
 
+function mailConfigured() {
+  return m365Configured() || Boolean(process.env.SMTP_PASS)
+}
+
+// Microsoft 365 (Graph) when M365_* is set, otherwise SMTP.
 function getTransporter() {
+  if (m365Configured()) return graphTransport
+
   const host = process.env.SMTP_HOST || 'mail.culinova.sa'
   const port = Number(process.env.SMTP_PORT || 465)
   const secure = String(process.env.SMTP_SECURE ?? 'true') !== 'false'
@@ -294,4 +302,4 @@ async function sendLeadEmail(payload) {
   return { messageId: info.messageId, type }
 }
 
-module.exports = { sendLeadEmail, getTransporter, buildEmail, escapeHtml, textValue, phoneValue, emailValue }
+module.exports = { sendLeadEmail, getTransporter, mailConfigured, buildEmail, escapeHtml, textValue, phoneValue, emailValue }
