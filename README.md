@@ -73,7 +73,7 @@ Server environment variables (Vercel project of `server`):
 | `CARE_ADMIN_KEY` | Secret for the admin page and Excel export. |
 | `CARE_MAIL_TO` | Notification recipient (default `care@culinova.sa`). |
 | `SMTP_*` | Same SMTP settings as the existing contact form. |
-| `M365_TENANT_ID` / `M365_CLIENT_ID` / `M365_CLIENT_SECRET` | Send all mail through Microsoft 365 (Graph) instead of SMTP. The Entra app needs the Application permission **Mail.Send** with admin consent; `MAIL_FROM` / `CARE_MAIL_FROM` must be existing mailboxes. |
+| `M365_TENANT_ID` / `M365_CLIENT_ID` / `M365_CLIENT_SECRET` | Send all mail through Microsoft 365 (Graph) instead of SMTP. The app's access is scoped to one mailbox (Exchange Application RBAC), so every message is sent from `M365_SENDER` (or the address in `MAIL_FROM`), i.e. `care@culinova.sa`. |
 | `WHATSAPP_TOKEN` | WhatsApp Cloud API permanent System User token. |
 | `WHATSAPP_PHONE_NUMBER_ID` | ID of the sending business number (WhatsApp Manager › API Setup). |
 | `CARE_WHATSAPP_TO` | Team number(s) for the alert, e.g. `966511028280` (comma-separated). |

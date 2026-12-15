@@ -1,8 +1,9 @@
 // Send mail through Microsoft 365 (Microsoft Graph, app-only / client credentials).
 //
 // Env: M365_TENANT_ID, M365_CLIENT_ID, M365_CLIENT_SECRET.
-// The Entra app needs the *application* permission Mail.Send (admin consent granted).
-// Mail is sent from the mailbox in the `from` address (e.g. care@culinova.sa), which must exist.
+// The app's access is limited to one mailbox (Exchange Application RBAC scope), so every
+// message is sent from that mailbox: M365_SENDER, else the address in MAIL_FROM
+// (care@culinova.sa). The display name from each caller's `from` is kept.
 
 const TIMEOUT_MS = 10000
 let cached = null // { token, expiresAt }
@@ -62,11 +63,16 @@ function toGraphAttachment(a) {
   }
 }
 
+function senderMailbox() {
+  return parseAddress(process.env.M365_SENDER || process.env.MAIL_FROM).address
+}
+
 // Same shape as a nodemailer transporter, so callers don't change.
 const graphTransport = {
   async sendMail(mail) {
-    const from = parseAddress(mail.from)
-    if (!from.address) throw new Error('M365: missing from address')
+    const mailbox = senderMailbox()
+    if (!mailbox) throw new Error('M365: set M365_SENDER or MAIL_FROM to the allowed mailbox')
+    const from = { name: parseAddress(mail.from).name, address: mailbox }
     const message = {
       subject: mail.subject || '',
       body: mail.html ? { contentType: 'HTML', content: mail.html } : { contentType: 'Text', content: mail.text || '' },
@@ -78,7 +84,7 @@ const graphTransport = {
     }
     const token = await getToken()
     const res = await fetch(
-      `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from.address)}/sendMail`,
+      `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(mailbox)}/sendMail`,
       {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -94,4 +100,4 @@ const graphTransport = {
   },
 }
 
-module.exports = { m365Configured, graphTransport, parseAddress }
+module.exports = { m365Configured, graphTransport, parseAddress, senderMailbox }
