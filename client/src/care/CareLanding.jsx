@@ -19,6 +19,7 @@ import {
   Wrench,
 } from 'lucide-react'
 import BookingForm from './BookingForm'
+import { fetchCampaign } from './api'
 import { CARE_EMAIL, WHATSAPP_DISPLAY, whatsappLink } from './i18n'
 import { CheckIcon, GlobeIcon, MailIcon, WhatsAppIcon } from './icons'
 
@@ -33,6 +34,12 @@ const LOGO_SRC = '/care/culinova-care-logo.jpg'
 export default function CareLanding({ t, lang, onToggleLang }) {
   const wa = whatsappLink(lang)
   const showFloat = useFloatingWhatsApp()
+  const [campaign, setCampaign] = useState(undefined)
+  const offer = campaign && campaign[lang]
+
+  useEffect(() => {
+    fetchCampaign().then(setCampaign)
+  }, [])
 
   return (
     <div className="min-h-svh bg-white text-[#0b0b0b]">
@@ -86,7 +93,8 @@ export default function CareLanding({ t, lang, onToggleLang }) {
         </div>
       </header>
 
-      {/* Introduction: who we are, what we do, main services — with the campaign form beside it */}
+      {/* Introduction: who we are, expertise, value, main services. The form beside it carries the
+          current campaign, if any; nothing else on the page depends on it. */}
       <section className="care-hero relative overflow-hidden text-white">
         <div className="relative mx-auto grid max-w-6xl gap-9 px-4 pt-9 pb-10 sm:px-6 lg:grid-cols-[1fr_minmax(0,420px)] lg:items-center lg:gap-14 lg:py-14">
           <div>
@@ -96,7 +104,11 @@ export default function CareLanding({ t, lang, onToggleLang }) {
                 {t.title}
               </span>
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-[17px]">{t.about[0]}</p>
+            {t.about.map((para) => (
+              <p key={para} className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/85 sm:text-[17px]">
+                {para}
+              </p>
+            ))}
 
             <ul className="mt-7 grid gap-x-6 gap-y-4 border-t border-white/15 pt-6 sm:grid-cols-2">
               {MAIN_SERVICES.map((i) => {
@@ -118,7 +130,7 @@ export default function CareLanding({ t, lang, onToggleLang }) {
           </div>
 
           <div className="text-[#0b0b0b]">
-            <BookingForm t={t} lang={lang} />
+            <BookingForm t={t} lang={lang} offer={offer} />
           </div>
         </div>
       </section>
@@ -136,12 +148,7 @@ export default function CareLanding({ t, lang, onToggleLang }) {
           />
           <div>
             <h2 className="care-h2">{t.aboutTitle}</h2>
-            {t.about.slice(1).map((para) => (
-              <p key={para} className="mt-5 text-[17px] leading-relaxed text-neutral-700">
-                {para}
-              </p>
-            ))}
-            <h3 className="mt-8 text-xl font-bold">{t.beyondTitle}</h3>
+            <h3 className="mt-6 text-xl font-bold">{t.beyondTitle}</h3>
             <p className="mt-2 text-[17px] leading-relaxed text-neutral-700">{t.beyondBody}</p>
             <p className="mt-7 border-s-[3px] border-[#c9a23f] ps-4 text-lg leading-snug font-bold">{t.beyondStrong}</p>
           </div>
@@ -234,7 +241,7 @@ export default function CareLanding({ t, lang, onToggleLang }) {
                 href="#book"
                 className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[0.875rem] border border-neutral-300 px-8 font-bold hover:border-black"
               >
-                {t.ctaBook}
+                {offer?.submit || t.form.title}
               </a>
             </div>
           </div>

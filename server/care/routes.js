@@ -4,6 +4,7 @@ const { getTransporter, mailConfigured, buildEmail, escapeHtml, textValue, phone
 const { storageMode, saveRegistration, markNotified, listRegistrations } = require('./store')
 const { whatsappConfigured, sendWhatsAppNotification, campaignSource } = require('./whatsapp')
 const { buildWorkbook, riyadhTime, withRiyadhTime } = require('./export')
+const { getCampaign, saveCampaign, parseCampaign } = require('./campaign')
 
 const router = express.Router()
 
@@ -22,6 +23,9 @@ const BUSINESS_TYPES = [
 
 // Cities open for booking. Add a city here (and in client/src/care/data/cities.js) to open it.
 const CITIES = ['Riyadh']
+
+// Stored instead of an offer name while no campaign is active.
+const GENERAL_REQUEST = 'General request'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -99,6 +103,7 @@ async function sendNotification(record, saved) {
     ['Business type', textValue(record.business_type)],
     ['City', textValue(record.city)],
     ['District', textValue(record.district)],
+    ['Offer', textValue(record.campaign)],
     ['Campaign source', textValue(campaignSource(record))],
     ['Campaign (UTM)', textValue(utm)],
     ['Page language', record.lang === 'ar' ? 'Arabic' : 'English'],
@@ -106,15 +111,15 @@ async function sendNotification(record, saved) {
   ]
 
   const html = buildEmail({
-    badge: 'CULINOVA CARE · Free inspection',
-    title: 'New free inspection request',
-    intro: 'A customer registered on culinova.sa/care. Please contact them to arrange the technical inspection visit.',
+    badge: 'CULINOVA CARE',
+    title: 'New customer request',
+    intro: 'A customer sent a request on culinova.sa/care. Please contact them.',
     fields,
     footerNote: `Received ${receivedAt} (Riyadh time)`,
   })
 
   const text = [
-    'New CULINOVA CARE free inspection request',
+    'New CULINOVA CARE customer request',
     ...fields
       .filter(([k]) => k !== 'WhatsApp')
       .map(([k, v]) => `${k}: ${String(v || '').replace(/<[^>]+>/g, '')}`),
@@ -125,7 +130,7 @@ async function sendNotification(record, saved) {
     from,
     to,
     replyTo: record.email,
-    subject: `New CARE inspection request · ${record.business_name || record.mobile}${record.district ? ` · ${record.district}` : ''}`,
+    subject: `New CARE request · ${record.business_name || record.mobile}${record.district ? ` · ${record.district}` : ''}`,
     html,
     text,
   })
@@ -154,6 +159,12 @@ router.post('/register', async (req, res) => {
     return res.status(400).json({ ok: false, error: 'validation', fields: errors })
   }
   record.user_agent = clean(req.get('user-agent'), 400)
+  try {
+    const campaign = await getCampaign()
+    record.campaign = campaign.active ? campaign.en.title : GENERAL_REQUEST
+  } catch (err) {
+    console.error('[care] campaign lookup failed', err)
+  }
 
   // Save first, then notify (email + WhatsApp in parallel). Notification failures never
   // undo the save, and the request succeeds if the lead was recorded anywhere.
@@ -189,7 +200,20 @@ router.post('/register', async (req, res) => {
   return res.json({ ok: true, id: saved?.id || null })
 })
 
-/* ---------------- Admin (export) ---------------- */
+// The active campaign for the page, or null when there is none.
+router.get('/campaign', async (_req, res) => {
+  try {
+    const campaign = await getCampaign()
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=45')
+    res.json({ ok: true, campaign: campaign.active ? campaign : null })
+  } catch (err) {
+    console.error('[care] campaign failed', err)
+    res.setHeader('Cache-Control', 'no-store')
+    res.status(500).json({ ok: false, error: 'server' })
+  }
+})
+
+/* ---------------- Admin ---------------- */
 
 function requireAdmin(req, res, next) {
   const expected = process.env.CARE_ADMIN_KEY
@@ -200,6 +224,27 @@ function requireAdmin(req, res, next) {
   if (!crypto.timingSafeEqual(a, b)) return res.status(401).json({ ok: false, error: 'unauthorized' })
   return next()
 }
+
+router.get('/admin/campaign', requireAdmin, async (_req, res) => {
+  try {
+    res.setHeader('Cache-Control', 'no-store')
+    res.json({ ok: true, campaign: await getCampaign() })
+  } catch (err) {
+    console.error('[care] campaign failed', err)
+    res.status(500).json({ ok: false, error: 'server' })
+  }
+})
+
+router.post('/admin/campaign', requireAdmin, async (req, res) => {
+  const { campaign, missing } = parseCampaign(req.body)
+  if (missing) return res.status(400).json({ ok: false, error: 'validation', missing })
+  try {
+    return res.json({ ok: true, campaign: await saveCampaign(campaign) })
+  } catch (err) {
+    console.error('[care] campaign save failed', err)
+    return res.status(500).json({ ok: false, error: 'server' })
+  }
+})
 
 router.get('/registrations', requireAdmin, async (_req, res) => {
   try {

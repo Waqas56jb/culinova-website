@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import CampaignOffer from './CampaignOffer'
 import DistrictSelect from './DistrictSelect'
 import { ACTIVE_CITIES, BUSINESS_TYPES } from './data/cities'
 import { getAttribution, registerCare } from './api'
 import { whatsappLink } from './i18n'
-import { CheckIcon, WhatsAppIcon } from './icons'
+import { WhatsAppIcon } from './icons'
 
 const toLatinDigits = (s) =>
   s
@@ -31,7 +32,8 @@ const initial = {
   website: '', // honeypot
 }
 
-export default function BookingForm({ t, lang }) {
+// `offer` is the active campaign in this language: undefined while loading, null when there is none.
+export default function BookingForm({ t, lang, offer }) {
   const f = t.form
   const [values, setValues] = useState(initial)
   const [errors, setErrors] = useState({})
@@ -104,7 +106,7 @@ export default function BookingForm({ t, lang }) {
         </div>
         <h2 className="text-2xl font-bold">{t.success.title}</h2>
         <p className="mx-auto mt-3 max-w-sm leading-relaxed text-neutral-600">{t.success.body}</p>
-        <a href={whatsappLink(lang, 'booking')} target="_blank" rel="noopener" className="care-btn-wa mt-6 w-full">
+        <a href={whatsappLink(lang)} target="_blank" rel="noopener" className="care-btn-wa mt-6 w-full">
           <WhatsAppIcon className="h-5 w-5" />
           {t.success.whatsapp}
         </a>
@@ -124,19 +126,16 @@ export default function BookingForm({ t, lang }) {
 
   return (
     <form id="book" className="care-card scroll-mt-4" onSubmit={onSubmit} noValidate data-care-form>
-      <div className="mb-3 sm:mb-4">
-        <p className="care-eyebrow">{f.campaign}</p>
-        <h2 className="text-lg font-bold sm:text-xl">{f.title}</h2>
-        <p className="mt-1 text-[13px] leading-snug text-neutral-600">{f.subtitle}</p>
-        <ul className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-semibold">
-          {f.includes.map((item) => (
-            <li key={item} className="flex items-center gap-1.5">
-              <CheckIcon className="h-3.5 w-3.5 shrink-0 text-[#a9801f]" />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
+      {offer ? (
+        <CampaignOffer offer={offer} />
+      ) : offer === undefined ? (
+        <div className="care-offer min-h-36" aria-busy="true" />
+      ) : (
+        <div className="mb-3 sm:mb-4">
+          <h2 className="text-lg font-bold sm:text-2xl">{f.title}</h2>
+          <p className="mt-1 text-sm text-neutral-600">{f.subtitle}</p>
+        </div>
+      )}
 
       <div className="grid gap-2.5 sm:gap-3">
         <div>
@@ -289,14 +288,14 @@ export default function BookingForm({ t, lang }) {
               {f.sending}
             </>
           ) : (
-            f.submit
+            offer?.submit || f.submit
           )}
         </button>
 
         {serverError ? (
           <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
             {serverError}{' '}
-            <a href={whatsappLink(lang, 'booking')} target="_blank" rel="noopener" className="font-semibold underline">
+            <a href={whatsappLink(lang)} target="_blank" rel="noopener" className="font-semibold underline">
               {t.whatsappWord}
             </a>
           </p>

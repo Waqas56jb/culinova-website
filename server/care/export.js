@@ -9,6 +9,7 @@ const HEADERS = [
   ['business_type', 'Business type', 20],
   ['city', 'City', 12],
   ['district', 'District', 28],
+  ['campaign', 'Offer', 34],
   ['lang', 'Page language', 10],
   ['consent', 'Consent to contact', 12],
   ['email_sent', 'Email sent', 10],

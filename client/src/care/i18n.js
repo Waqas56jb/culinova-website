@@ -3,21 +3,16 @@ export const WHATSAPP_DISPLAY = '+966 51 102 8280'
 export const CARE_EMAIL = 'care@culinova.sa'
 
 const WHATSAPP_TEXT = {
-  general: {
-    en: "Hello, I'd like to know more about CULINOVA CARE services.",
-    ar: 'مرحباً، أود الاستفسار عن خدمات كولينوفا كير.',
-  },
-  booking: {
-    en: "Hello, I'd like to book a free technical inspection with CULINOVA CARE.",
-    ar: 'مرحباً، أرغب في حجز زيارة تقييم فني مجانية من كولينوفا كير.',
-  },
+  en: "Hello, I'd like to know more about CULINOVA CARE services.",
+  ar: 'مرحباً، أود الاستفسار عن خدمات كولينوفا كير.',
 }
 
-export function whatsappLink(lang, topic = 'general') {
-  const text = WHATSAPP_TEXT[topic][lang]
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
+export function whatsappLink(lang) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT[lang])}`
 }
 
+// Campaign text is not here: it is managed on /care/admin. The form texts below are the
+// general ones, used while no campaign is active.
 export const copy = {
   en: {
     langSwitch: 'العربية',
@@ -25,10 +20,8 @@ export const copy = {
     description:
       'Integrated engineering solutions for the maintenance, upgrading, and supply of commercial kitchen and industrial laundry equipment.',
     form: {
-      campaign: 'Current campaign',
-      includes: ['Equipment condition report', 'Professional recommendations'],
-      title: 'Book Your Free Equipment Inspection',
-      subtitle: 'Available in Riyadh for all equipment brands, with no obligation to subscribe.',
+      title: 'Request a Service',
+      subtitle: 'Leave your details and our team will contact you.',
       businessName: 'Business Name',
       businessNamePh: 'e.g. Al Nakheel Restaurant',
       mobile: 'Mobile Number',
@@ -43,9 +36,9 @@ export const copy = {
       districtNoMatch: 'No match. Use:',
       districtClear: 'Clear',
       privacy:
-        'We use your details only to arrange your inspection visit and never share them with third parties.',
+        'We use your details only to respond to your request and never share them with third parties.',
       consent: 'I agree to be contacted by CULINOVA CARE about my request.',
-      submit: 'Book My Free Inspection',
+      submit: 'Send Request',
       sending: 'Sending…',
       required: 'Required',
       errors: {
@@ -58,7 +51,7 @@ export const copy = {
     },
     success: {
       title: 'Request received',
-      body: 'Thank you for choosing CULINOVA CARE. Your request has been received successfully. Our team will contact you to arrange your technical inspection visit.',
+      body: 'Thank you for choosing CULINOVA CARE. Your request has been received successfully. Our team will contact you shortly.',
       whatsapp: 'Chat with us on WhatsApp',
       another: 'Submit another request',
     },
@@ -117,7 +110,6 @@ export const copy = {
     contactTitle: 'Contact Us',
     contactBody:
       'Whether you require maintenance for your existing equipment, new equipment supply, or a complete kitchen or laundry upgrade, our team is ready to provide the right solutions.',
-    ctaBook: 'Book My Free Inspection',
     ctaWhatsapp: 'WhatsApp us',
     whatsappLabel: 'WhatsApp',
     emailLabel: 'Email',
@@ -137,10 +129,8 @@ export const copy = {
     title: 'كفاءة معداتك، استمرارية أعمالك',
     description: 'حلول هندسية متكاملة لصيانة وتطوير وتوريد معدات المطابخ التجارية والمغاسل الصناعية.',
     form: {
-      campaign: 'الحملة الحالية',
-      includes: ['تقرير عن حالة المعدات', 'توصيات فنية متخصصة'],
-      title: 'احجز زيارة تقييم فني مجانية',
-      subtitle: 'داخل مدينة الرياض، لجميع العلامات التجارية، دون إلزام بالتعاقد.',
+      title: 'اطلب خدمة',
+      subtitle: 'اترك بياناتك وسيتواصل معك فريقنا.',
       businessName: 'اسم المنشأة',
       businessNamePh: 'مثال: مطعم النخيل',
       mobile: 'رقم الجوال',
@@ -154,9 +144,9 @@ export const copy = {
       districtPh: 'ابحث عن الحي',
       districtNoMatch: 'لا توجد نتيجة. استخدم:',
       districtClear: 'مسح',
-      privacy: 'نستخدم بياناتك فقط لتنسيق زيارة التقييم، ولا نشاركها مع أي طرف ثالث.',
+      privacy: 'نستخدم بياناتك فقط للرد على طلبك، ولا نشاركها مع أي طرف ثالث.',
       consent: 'أوافق على تواصل كولينوفا كير معي بخصوص طلبي.',
-      submit: 'احجز زيارتي المجانية',
+      submit: 'إرسال الطلب',
       sending: 'جارٍ الإرسال…',
       required: 'مطلوب',
       errors: {
@@ -169,7 +159,7 @@ export const copy = {
     },
     success: {
       title: 'تم استلام طلبكم',
-      body: 'شكراً لاختياركم كولينوفا كير. تم استلام طلبكم بنجاح، وسيتواصل معكم فريقنا لتنسيق موعد الزيارة الفنية.',
+      body: 'شكراً لاختياركم كولينوفا كير. تم استلام طلبكم بنجاح، وسيتواصل معكم فريقنا قريباً.',
       whatsapp: 'تواصل معنا عبر واتساب',
       another: 'إرسال طلب آخر',
     },
@@ -228,7 +218,6 @@ export const copy = {
     contactTitle: 'تواصل معنا',
     contactBody:
       'سواء كنت بحاجة إلى صيانة معداتك الحالية، أو توريد معدات جديدة، أو تطوير مطبخك أو مغسلتك، فإن فريق كولينوفا جاهز لتقديم الحلول المناسبة.',
-    ctaBook: 'احجز زيارتي المجانية',
     ctaWhatsapp: 'راسلنا عبر واتساب',
     whatsappLabel: 'واتساب',
     emailLabel: 'البريد الإلكتروني',

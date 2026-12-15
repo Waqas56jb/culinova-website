@@ -49,6 +49,26 @@
     background: linear-gradient(90deg, #a9801f, #ecd07a, #a9801f);
   }
 
+  /* Campaign panel: fills the top of the card, set apart from the form below it. */
+  .care-offer {
+    margin: -1rem -1rem 1rem;
+    padding: 1.125rem 1rem 1rem;
+    border-radius: 1.2rem 1.2rem 0 0;
+    border-bottom: 1px solid #e4d3a0;
+    background: #fbf3dc;
+  }
+  @media (min-width: 640px) {
+    .care-offer {
+      margin: -1.75rem -1.75rem 1.25rem;
+      padding: 1.5rem 1.75rem 1.125rem;
+    }
+  }
+  .care-offer-preview .care-offer {
+    margin: 0;
+    border-radius: 0;
+    border-bottom: 0;
+  }
+
   .care-label {
     display: block;
     margin-bottom: 0.25rem;

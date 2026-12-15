@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import CampaignEditor from './CampaignEditor'
 import { adminFetch } from './api'
 
 const KEY = 'culinova-care-admin-key'
@@ -13,7 +14,7 @@ export default function CareAdmin() {
   useEffect(() => {
     document.documentElement.lang = 'en'
     document.documentElement.dir = 'ltr'
-    document.title = 'CULINOVA CARE · Registrations'
+    document.title = 'CULINOVA CARE · Admin'
   }, [])
 
   useEffect(() => {
@@ -68,7 +69,7 @@ export default function CareAdmin() {
           }}
         >
           <img src="/care/culinova-care-logo.jpg" alt="CULINOVA CARE" className="mx-auto h-16 w-auto" />
-          <h1 className="mt-4 text-center text-lg font-bold">Registrations</h1>
+          <h1 className="mt-4 text-center text-lg font-bold">CULINOVA CARE admin</h1>
           <label htmlFor="admin-key" className="care-label mt-4">
             Admin key
           </label>
@@ -97,9 +98,9 @@ export default function CareAdmin() {
           <div className="flex items-center gap-4">
             <img src="/care/culinova-care-logo.jpg" alt="CULINOVA CARE" className="h-12 w-auto" />
             <div>
-              <h1 className="text-xl font-bold">Free inspection registrations</h1>
+              <h1 className="text-xl font-bold">CULINOVA CARE admin</h1>
               <p className="text-sm text-neutral-500">
-                {busy ? 'Loading…' : `${rows.length} total`}
+                {busy ? 'Loading…' : `${rows.length} registrations`}
                 {data?.storage === 'none' ? ' · WARNING: no database configured (set DATABASE_URL)' : ''}
               </p>
             </div>
@@ -122,11 +123,14 @@ export default function CareAdmin() {
         </div>
         {error ? <p className="care-error mt-3">{error}</p> : null}
 
-        <div className="mt-6 overflow-x-auto rounded-xl border border-neutral-200 bg-white">
+        {data ? <CampaignEditor adminKey={key} /> : null}
+
+        <h2 className="mt-10 text-lg font-bold">Registrations</h2>
+        <div className="mt-3 overflow-x-auto rounded-xl border border-neutral-200 bg-white">
           <table className="w-full text-left text-sm">
             <thead className="bg-black text-xs tracking-wide text-[#e3c063] uppercase">
               <tr>
-                {['#', 'Date (Riyadh)', 'Business', 'Mobile', 'Email', 'Type', 'City', 'District', 'Source', 'Campaign'].map(
+                {['#', 'Date (Riyadh)', 'Business', 'Mobile', 'Email', 'Type', 'City', 'District', 'Offer', 'Source', 'UTM campaign'].map(
                   (h) => (
                     <th key={h} className="px-3 py-3 whitespace-nowrap">
                       {h}
@@ -150,13 +154,14 @@ export default function CareAdmin() {
                   <td className="px-3 py-2.5">{r.business_type}</td>
                   <td className="px-3 py-2.5">{r.city}</td>
                   <td className="px-3 py-2.5">{r.district}</td>
+                  <td className="px-3 py-2.5">{r.campaign}</td>
                   <td className="px-3 py-2.5">{[r.utm_source, r.utm_medium].filter(Boolean).join(' / ')}</td>
                   <td className="px-3 py-2.5">{r.utm_campaign}</td>
                 </tr>
               ))}
               {!rows.length && !busy ? (
                 <tr>
-                  <td colSpan={10} className="px-3 py-10 text-center text-neutral-500">
+                  <td colSpan={11} className="px-3 py-10 text-center text-neutral-500">
                     No registrations yet.
                   </td>
                 </tr>

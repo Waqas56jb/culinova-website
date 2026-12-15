@@ -8,6 +8,7 @@ const path = require('path')
 
 // Prefixed because the database is shared with other projects.
 const TABLE = 'culinova_care_registrations'
+const SETTINGS_TABLE = 'culinova_care_settings'
 
 const COLUMNS = [
   'business_name',
@@ -26,6 +27,7 @@ const COLUMNS = [
   'referrer',
   'landing_url',
   'user_agent',
+  'campaign',
 ]
 
 function storageMode() {
@@ -80,12 +82,15 @@ function ensureSchema() {
           landing_url TEXT,
           user_agent TEXT,
           email_sent BOOLEAN NOT NULL DEFAULT false,
-          whatsapp_sent BOOLEAN NOT NULL DEFAULT false
+          whatsapp_sent BOOLEAN NOT NULL DEFAULT false,
+          campaign TEXT
         )`,
       )
       .then(() =>
         getPool().query(
-          `ALTER TABLE ${TABLE} ADD COLUMN IF NOT EXISTS whatsapp_sent BOOLEAN NOT NULL DEFAULT false`,
+          `ALTER TABLE ${TABLE}
+             ADD COLUMN IF NOT EXISTS whatsapp_sent BOOLEAN NOT NULL DEFAULT false,
+             ADD COLUMN IF NOT EXISTS campaign TEXT`,
         ),
       )
       // Supabase exposes public tables through its Data API. RLS without policies blocks that;
@@ -180,10 +185,61 @@ async function listRegistrations() {
   return []
 }
 
+/* ---------------- Settings (small JSON values) ---------------- */
+
+function settingsFile() {
+  return path.join(path.dirname(dataFile()), 'care-settings.json')
+}
+
+function readFileSettings() {
+  return fs.existsSync(settingsFile()) ? JSON.parse(fs.readFileSync(settingsFile(), 'utf8')) : {}
+}
+
+// Returns null when the setting was never saved.
+async function getSetting(key) {
+  const mode = storageMode()
+  if (mode === 'postgres') {
+    try {
+      const { rows } = await getPool().query(`SELECT value FROM ${SETTINGS_TABLE} WHERE key = $1`, [key])
+      return rows[0]?.value ?? null
+    } catch (err) {
+      if (err.code === '42P01') return null // table is created on the first save
+      throw err
+    }
+  }
+  return mode === 'file' ? (readFileSettings()[key] ?? null) : null
+}
+
+async function setSetting(key, value) {
+  const mode = storageMode()
+  if (mode === 'postgres') {
+    await getPool().query(
+      `CREATE TABLE IF NOT EXISTS ${SETTINGS_TABLE} (
+        key TEXT PRIMARY KEY,
+        value JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      )`,
+    )
+    await getPool().query(`ALTER TABLE ${SETTINGS_TABLE} ENABLE ROW LEVEL SECURITY`)
+    await getPool().query(
+      `INSERT INTO ${SETTINGS_TABLE} (key, value) VALUES ($1, $2::jsonb)
+       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`,
+      [key, JSON.stringify(value)],
+    )
+    return
+  }
+  if (mode === 'file') {
+    fs.mkdirSync(path.dirname(settingsFile()), { recursive: true })
+    fs.writeFileSync(settingsFile(), JSON.stringify({ ...readFileSettings(), [key]: value }, null, 2), 'utf8')
+    return
+  }
+  throw new Error('No persistent storage configured (set DATABASE_URL)')
+}
+
 function pick(record) {
   const out = {}
   for (const c of COLUMNS) out[c] = record[c] ?? null
   return out
 }
 
-module.exports = { storageMode, saveRegistration, markNotified, listRegistrations }
+module.exports = { storageMode, saveRegistration, markNotified, listRegistrations, getSetting, setSetting }

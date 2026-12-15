@@ -53,16 +53,21 @@ Deploy on Vercel with **Root Directory** = `server`, and set env vars from `serv
 
 ## CULINOVA CARE landing page (`/care`)
 
-A standalone, bilingual (Arabic default, English) booking page for free equipment inspections:
+A standalone, bilingual (Arabic default, English) page that presents CULINOVA CARE, with a request form
+that can carry a promotional campaign:
 
 - Page: `client/care/index.html` + `client/src/care/` (built as a separate small bundle, no video or chatbot).
-- Admin list & Excel export: `culinova.sa/care/admin` (asks for `CARE_ADMIN_KEY`).
+- Admin: `culinova.sa/care/admin` (asks for `CARE_ADMIN_KEY`): campaign editor, registrations, Excel export.
+- Campaign: edit, replace or switch off the offer on the admin page, in both languages. No deploy needed.
+  When it is off, the same form is shown as a general service request. Each registration stores its offer.
+  Defaults and limits: `server/care/campaign.js`.
 - Cities & districts: `client/src/care/data/cities.js`. To open a new city, add it there with `active: true`
   and add its English name to `CITIES` in `server/care/routes.js`.
 - Campaign links: add UTM parameters, e.g. `culinova.sa/care?utm_source=instagram&utm_campaign=care_launch`.
   Force a language with `?lang=en` or `?lang=ar`.
 
-API (in `server/`): `POST /api/care/register`, `GET /api/care/health`,
+API (in `server/`): `POST /api/care/register`, `GET /api/care/health`, `GET /api/care/campaign`,
+`GET`/`POST /api/care/admin/campaign` (header `X-Admin-Key`),
 `GET /api/care/registrations` and `GET /api/care/registrations.xlsx` (header `X-Admin-Key`).
 
 Server environment variables (Vercel project of `server`):

@@ -58,8 +58,23 @@ export async function registerCare(payload) {
   return data
 }
 
-export async function adminFetch(path, key) {
-  const res = await fetch(`${API_BASE}/api/care/${path}`, { headers: { 'X-Admin-Key': key } })
+// The active campaign, or null when there is none. Also null when it cannot be loaded:
+// the page then shows the general form rather than an offer that may have ended.
+export async function fetchCampaign() {
+  try {
+    const res = await fetch(`${API_BASE}/api/care/campaign`, { signal: AbortSignal.timeout(8000) })
+    return res.ok ? (await res.json()).campaign : null
+  } catch {
+    return null
+  }
+}
+
+// GET, or POST when a body is given.
+export async function adminFetch(path, key, body) {
+  const res = await fetch(`${API_BASE}/api/care/${path}`, {
+    headers: { 'X-Admin-Key': key, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    ...(body ? { method: 'POST', body: JSON.stringify(body) } : {}),
+  })
   if (res.status === 401) throw new Error('unauthorized')
   if (!res.ok) {
     const data = await res.json().catch(() => ({}))
