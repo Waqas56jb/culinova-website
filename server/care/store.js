@@ -6,6 +6,9 @@
 const fs = require('fs')
 const path = require('path')
 
+// Prefixed because the database is shared with other projects.
+const TABLE = 'culinova_care_registrations'
+
 const COLUMNS = [
   'business_name',
   'mobile',
@@ -47,6 +50,8 @@ function getPool() {
       max: 1,
       ssl: local || /sslmode=disable/.test(url) ? false : { rejectUnauthorized: false },
     })
+    // Without a listener, a dropped idle connection would crash the process.
+    pool.on('error', (err) => console.error('[care] idle db connection error', err.message))
   }
   return pool
 }
@@ -55,7 +60,7 @@ function ensureSchema() {
   if (!schemaReady) {
     schemaReady = getPool()
       .query(
-        `CREATE TABLE IF NOT EXISTS care_registrations (
+        `CREATE TABLE IF NOT EXISTS ${TABLE} (
           id BIGSERIAL PRIMARY KEY,
           created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
           business_name TEXT,
@@ -80,9 +85,12 @@ function ensureSchema() {
       )
       .then(() =>
         getPool().query(
-          'ALTER TABLE care_registrations ADD COLUMN IF NOT EXISTS whatsapp_sent BOOLEAN NOT NULL DEFAULT false',
+          `ALTER TABLE ${TABLE} ADD COLUMN IF NOT EXISTS whatsapp_sent BOOLEAN NOT NULL DEFAULT false`,
         ),
       )
+      // Supabase exposes public tables through its Data API. RLS without policies blocks that;
+      // this server connects as the table owner, which RLS does not restrict.
+      .then(() => getPool().query(`ALTER TABLE ${TABLE} ENABLE ROW LEVEL SECURITY`))
       .catch((err) => {
         schemaReady = null
         throw err
@@ -117,7 +125,7 @@ async function saveRegistration(record) {
     const values = COLUMNS.map((c) => record[c] ?? null)
     const placeholders = COLUMNS.map((_, i) => `$${i + 1}`).join(', ')
     const { rows } = await getPool().query(
-      `INSERT INTO care_registrations (${COLUMNS.join(', ')}) VALUES (${placeholders})
+      `INSERT INTO ${TABLE} (${COLUMNS.join(', ')}) VALUES (${placeholders})
        RETURNING id, created_at`,
       values,
     )
@@ -142,7 +150,7 @@ async function markNotified(id, { email = false, whatsapp = false } = {}) {
   const mode = storageMode()
   if (mode === 'postgres') {
     await getPool().query(
-      `UPDATE care_registrations
+      `UPDATE ${TABLE}
        SET email_sent = email_sent OR $2, whatsapp_sent = whatsapp_sent OR $3
        WHERE id = $1`,
       [id, email, whatsapp],
@@ -159,7 +167,7 @@ async function listRegistrations() {
   const mode = storageMode()
   if (mode === 'postgres') {
     await ensureSchema()
-    const { rows } = await getPool().query('SELECT * FROM care_registrations ORDER BY id DESC')
+    const { rows } = await getPool().query(`SELECT * FROM ${TABLE} ORDER BY id DESC`)
     return rows.map((r) => ({
       ...r,
       id: String(r.id),
